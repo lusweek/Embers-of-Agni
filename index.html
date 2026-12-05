@@ -1762,7 +1762,19 @@ html.menu-open .vf-nav{overflow-x:clip}
 @media (min-width:881px){.vf-root .hero-split>.breadcrumb.bc-over{top:24px!important;left:max(16px,calc((100% - 1140px)/2 + 32px))!important}}
 
 </style>
-<style>.lightbox[hidden]{display:none}.form-status{margin:14px 0 0;font-size:15px}.form-status-error{color:#ff9a7a}.form-status a{color:inherit;text-decoration:underline}.form-thanks{padding:28px 0;text-align:center}.form-thanks h3{font-size:26px;margin:0 0 10px}.form-thanks p{color:#e8dfd3;margin:0}button[disabled]{opacity:.6;cursor:wait}</style>
+<style>.lightbox[hidden]{display:none}.form-status{margin:14px 0 0;font-size:15px}.form-status-error{color:#ff9a7a}.form-status a{color:inherit;text-decoration:underline}.form-thanks{padding:28px 0;text-align:center}.form-thanks h3{font-size:26px;margin:0 0 10px}.form-thanks p{color:#e8dfd3;margin:0}button[disabled]{opacity:.6;cursor:wait}
+/* === Jämna avstånd (gemensam skala) === */
+:root{--sec-y:clamp(48px,6.5vw,80px);--head-gap:clamp(28px,3.4vw,40px);--cta-gap:clamp(28px,3.4vw,40px);--gap-intro:var(--sec-y)}
+main>section.section:not(.page-intro),main>section.vf-quotes,main>section.corp-band{padding-top:var(--sec-y)!important;padding-bottom:var(--sec-y)!important}
+main>section .section-head:not(#form-head){margin-bottom:var(--head-gap)}
+main>section.filmstrip{padding-top:var(--sec-y)!important;padding-bottom:calc(var(--cta-gap) - 2px)!important}
+main>section.filmstrip .filmstrip-cta{padding-top:var(--cta-gap)!important}
+main>section.about-clip .about-team{padding-top:var(--sec-y)!important;padding-bottom:calc(var(--sec-y) + 24px)!important}
+main>section.section:not(.page-intro) .wrap>:last-child{margin-bottom:0}
+main>section.ig-feed{padding-top:0!important;padding-bottom:var(--sec-y)!important}
+main>section.page-intro{padding-top:var(--sec-y)!important}
+main>section.page-intro+section,main>section.page-intro+.hero-divider+section{padding-top:var(--sec-y)!important}
+</style>
 </head>
 <body>
 <div id="vf-loader" aria-hidden="true"><span></span></div>
