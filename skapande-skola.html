@@ -3,6 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e0c0b">
+<style>html,body{background:#0e0c0b;color:#f5eee3}
+/* Eldbakgrund bakom hero på eldshow-sidorna (bara dator: på mobil fyller hero-bilden redan bredden) */
+@media (min-width:1024px){
+.hero-eld-ram{display:flow-root;padding-bottom:28px;background:linear-gradient(rgba(13,8,6,.55),rgba(13,8,6,.55)),url("bilder/barnstensglod-staende-utan-mitt-2400x1500.webp") center/cover}
+.hero-split.hero-eld{padding-bottom:44px;background:linear-gradient(90deg,rgba(13,8,6,.35) 0%,transparent 50%),linear-gradient(rgba(13,8,6,.55),rgba(13,8,6,.55)),url("bilder/barnstensglod-staende-utan-mitt-2400x1500.webp") center/cover}
+}
+</style>
+<style>#vf-loader{position:fixed;inset:0;z-index:9999;background:#0e0c0b;display:flex;align-items:center;justify-content:center;transition:opacity .3s ease,visibility 0s linear .3s}#vf-loader.done{opacity:0;visibility:hidden}#vf-loader span{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,201,74,.18);border-top-color:#ffc94a;animation:vfspin .8s linear infinite,vffade .2s ease .15s both}@keyframes vfspin{to{transform:rotate(360deg)}}@keyframes vffade{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){#vf-loader span{animation:vffade .2s ease .15s both}}</style><noscript><style>#vf-loader{display:none}</style></noscript>
 <title>Skapande skola – flowarts i skolan | Vilda Flammor</title>
 <meta name="description" content="Flowarts i skolan för förskoleklass–åk 9: en föreställning, en workshop där eleverna provar själva och redskap som skolan kan behålla.">
 <meta name="theme-color" content="#0b0908">
@@ -17,10 +27,12 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="bilder/symbol.png">
-<link rel="preload" href="stil/fonter/bebas-neue-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" sizes="32x32" href="bilder/favicon-32.png">
+<link rel="apple-touch-icon" href="bilder/favicon-180.png">
+<link rel="preload" href="stil/fonter/source-serif-4-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="stil/fonter/work-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="stil/fonter.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,400&amp;display=swap">
 <style>
 body{margin:0}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;border:0 solid}
@@ -1190,25 +1202,582 @@ html.menu-enter .mobile-backdrop,html.menu-closing .mobile-backdrop{opacity:0}
 html.menu-closing .mobile-menu.open{transition-duration:.28s;transition-timing-function:cubic-bezier(.4,0,1,1)}
 html.menu-open .vf-nav{overflow-x:clip}
 
+/* ===== Diskreta bakgrunder: ingen bakgrundsanimation, bakgrundsbilderna dämpas kraftigt ===== */
+.sparkfield,.hero-sparks{display:none!important}
+.spk,.tw{animation:none!important;display:none!important}
+.bg-rok::before,.bg-rok2::before,.bg-eld::before,.bg-eld2::before,.bg-barn::before{display:none!important;animation:none!important}
+.bg-rok::after,.bg-rok2::after,.bg-eld::after,.bg-eld2::after,.bg-barn::after{display:block!important;content:""!important;animation:none!important;mix-blend-mode:normal!important;opacity:1!important;background:rgba(8,6,5,.92)!important}
+.silver .bg-rok::after,.silver .bg-rok2::after,.silver .bg-eld::after,.silver .bg-eld2::after,.silver .bg-barn::after,.silver.bg-rok2::after,.silver.bg-eld::after{background:rgba(8,10,14,.8)!important}
+.led .bg-rok::after,.led .bg-rok2::after,.led .bg-eld::after,.led .bg-eld2::after,.led .bg-barn::after{background:rgba(8,6,16,.8)!important}
+.theme-light .bg-barn::after{display:none!important}
+/* Startsidans bildkarusell: helt svart bakgrund */
+.filmstrip,.filmstrip.bg-eld2{background:#000!important}
+.filmstrip::before,.filmstrip::after{display:none!important}
 
-/* Eldbakgrund bakom hero på eldshow-sidorna (bara dator: på mobil fyller hero-bilden redan bredden) */
-@media (min-width:1024px){
-.hero-eld-ram{display:flow-root;padding-bottom:28px;background:linear-gradient(rgba(13,8,6,.55),rgba(13,8,6,.55)),url("bilder/barnstensglod-staende-utan-mitt-2400x1500.webp") center/cover}
-.hero-split.hero-eld{padding-bottom:44px;background:linear-gradient(90deg,rgba(13,8,6,.35) 0%,transparent 50%),linear-gradient(rgba(13,8,6,.55),rgba(13,8,6,.55)),url("bilder/barnstensglod-staende-utan-mitt-2400x1500.webp") center/cover}
+/* ===== Startsidans hero i Benjamins stil: bilden bär färgen, stor gotisk rubrik nere till vänster ===== */
+.hero-full.hero-home{height:min(86vh,860px);min-height:560px;align-items:flex-end}
+.hero-full.hero-home .hero-bg::after{background:linear-gradient(180deg,rgba(13,11,10,.5) 0%,rgba(13,11,10,0) 22%),linear-gradient(90deg,rgba(13,11,10,.78) 0%,rgba(13,11,10,.35) 48%,rgba(13,11,10,0) 76%),linear-gradient(0deg,rgba(13,11,10,.55),transparent 28%)}
+.hero-full.hero-home .hero-content{padding-top:140px;padding-bottom:clamp(40px,6vw,80px)}
+.vf-root .hero-full.hero-home .eyebrow{font:400 12px/1.4 "JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#cfc7bf;margin-bottom:22px}
+.vf-root .hero-full.hero-home h1{font-family:"Source Serif 4",Georgia,serif;font-weight:600;text-transform:none;letter-spacing:0;font-size:clamp(52px,7.5vw,118px);line-height:.95;max-width:11ch;letter-spacing:-.02em;margin:0;color:#efeae4;text-wrap:balance}
+.vf-root .hero-full.hero-home p.lead{font-family:"Inter",system-ui,sans-serif;max-width:46ch;color:#d8d1ca;font-size:clamp(16px,1.5vw,19px);line-height:1.6;margin:24px 0 32px}
+@media (max-width:760px){
+.hero-full.hero-home{min-height:600px}
+.hero-full.hero-home .hero-bg::after{background:linear-gradient(180deg,rgba(13,11,10,.45) 0%,rgba(13,11,10,.15) 30%,rgba(13,11,10,.88) 100%)}
+.vf-root .hero-full.hero-home h1{font-size:clamp(44px,12vw,64px)}
+.vf-root .hero-full.hero-home p.lead{font-size:15px;margin:18px 0 26px}
 }
+
+/* Fakta-remsa och referenser direkt under startsidans hero (Benjamins stil) */
+.vf-facts{background:#0d0b0a;border-bottom:1px solid rgba(239,234,228,.12)}
+.vf-facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.vf-fact{padding:28px 24px 28px 0;display:grid;gap:6px;align-content:start}
+.vf-fact+.vf-fact{padding-left:24px;border-left:1px solid rgba(239,234,228,.12)}
+.vf-fact strong{font:800 clamp(22px,2.4vw,32px)/1 "Archivo","Helvetica Neue",Arial,sans-serif;font-stretch:112%;color:#efeae4}
+.vf-fact span{font:400 13px/1.4 "Inter",system-ui,sans-serif;color:#968d85}
+.vf-quotes{background:#0d0b0a;border-bottom:1px solid rgba(239,234,228,.12);padding:clamp(64px,8vw,110px) 0}
+.vf-quotes .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px)}
+.vf-quotes blockquote{margin:0}
+.vf-root .vf-quotes blockquote p{font:400 clamp(20px,2vw,26px)/1.45 "Inter",system-ui,sans-serif;letter-spacing:-.01em;margin:0 0 24px;color:#efeae4}
+.vf-quotes blockquote p::before{content:"\201C";color:#ec6a32}
+.vf-quotes blockquote p::after{content:"\201D"}
+.vf-quotes blockquote div{font:400 14px/1.5 "Inter",system-ui,sans-serif;color:#968d85}
+.vf-quotes blockquote div strong{display:block;color:#efeae4;font-weight:500}
+.vf-logos{grid-column:1/-1;display:flex;align-items:center;gap:clamp(28px,5vw,64px);flex-wrap:wrap;padding-top:32px;border-top:1px solid rgba(239,234,228,.12)}
+.vf-mono{font:400 12px/1 "JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#968d85;margin-right:auto}
+.vf-logos .logos{display:flex;align-items:center;gap:clamp(28px,5vw,64px);flex-wrap:wrap}
+.vf-logos .logo-slot{display:block;background:none;border:0;padding:0}
+.vf-logos img{height:34px;width:auto;filter:grayscale(1) invert(1) brightness(1.4);mix-blend-mode:screen;opacity:.7;transition:opacity .2s}
+.vf-logos a:hover img{opacity:1}
+@media (max-width:760px){
+.vf-facts .wrap{grid-template-columns:1fr 1fr}
+.vf-fact{padding:20px 14px 20px 0}
+.vf-fact+.vf-fact{padding-left:14px}
+.vf-fact:nth-child(3){padding-left:0;border-left:0}
+.vf-fact:nth-child(n+3){border-top:1px solid rgba(239,234,228,.12)}
+.vf-quotes .wrap{grid-template-columns:1fr}
+.vf-root .vf-quotes blockquote p{font-size:18px}
+.vf-mono{width:100%}
+}
+
+/* Startsidan: alla rubriker i samma gotiska typsnitt som hero-rubriken */
+.vf-root.home-page h2,.vf-root.home-page h3{font-family:"Source Serif 4",Georgia,serif!important;font-weight:500!important;text-transform:none!important;letter-spacing:0!important;color:#efeae4}
+.vf-root.home-page .light-sec h2,.vf-root.home-page .light-sec h3,.vf-root.home-page .light h2,.vf-root.home-page .light h3{color:#1b0800}
+.vf-root.home-page .section-head h2{font-size:clamp(40px,5vw,72px);line-height:1;letter-spacing:-.015em!important}
+.vf-root.home-page .show-rows .show-body h3{font-size:clamp(30px,3.2vw,46px);line-height:1.05;letter-spacing:-.01em!important}
+.vf-root.home-page .part-card h3,.vf-root.home-page .artist-body h3{font-size:clamp(24px,2vw,30px);line-height:1.1}
+.vf-root.home-page .faq-item summary{font-family:inherit}
+@media (max-width:760px){
+.vf-root.home-page .section-head h2{font-size:36px}
+.vf-root.home-page .show-rows .show-body h3{font-size:28px}
+.vf-root.home-page .part-card h3,.vf-root.home-page .artist-body h3{font-size:24px}
+}
+/* Företagsdagens steg: vanlig text med pilar, inte rutor som ser ut som knappar */
+.vf-root .mini-tl{gap:8px 0;margin-top:18px}
+.vf-root .mini-tl span,.corp-band.silver .mini-tl span{border:0!important;background:none!important;padding:0!important;border-radius:0;box-shadow:none;font:400 12px/1.5 "JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#cfc7bf;margin-right:0!important}
+.vf-root .mini-tl span:not(:last-child)::after,.corp-band.silver .mini-tl span:not(:last-child)::after{display:inline!important;position:static;transform:none;content:"→";margin:0 12px;color:#968d85;letter-spacing:0}
+.vf-root .mini-tl span.fin{color:#ec6a32}
+
+/* ===== Fraunces på alla rubriker på hela sajten ===== */
+.vf-root h1,.vf-root h2,.vf-root h3,.vf-root .h1-title{font-family:"Source Serif 4",Georgia,serif!important;font-weight:500!important;text-transform:none!important;letter-spacing:-.01em!important}
+.vf-root h1{font-weight:600!important;letter-spacing:-.02em!important}
+.vf-root:not(.home-page) h1{font-size:clamp(40px,5.5vw,80px)!important;line-height:1.02!important}
+.vf-root:not(.home-page) h2{font-size:clamp(30px,3.8vw,54px)!important;line-height:1.06!important}
+.vf-root:not(.home-page) h3{font-size:clamp(21px,2vw,30px)!important;line-height:1.12!important}
+.vf-root:not(.home-page) .show-rows .show-body h3,.vf-root:not(.home-page) .gnistan-sec h2{font-size:clamp(28px,3vw,44px)!important}
+.vf-root .faq-item summary{font-family:inherit}
+@media (max-width:760px){
+.vf-root:not(.home-page) h1{font-size:36px!important}
+.vf-root:not(.home-page) h2{font-size:28px!important}
+.vf-root:not(.home-page) h3{font-size:21px!important}
+.vf-root:not(.home-page) .show-rows .show-body h3{font-size:26px!important}
+}
+
+/* ===== Fraunces även på alla mindre rubriker, etiketter och menyrubriker (logotypen behålls) ===== */
+.eyebrow,.vf-root .eyebrow,.h1-title,.mobile-dropdown-label,.mobile-menu-content>a,.vf-root .day-col h3,.vf-root .part-body h3,.vf-root .rule h3,.pa-pillar h3,.compare tbody th,.equip-num,.step-num,.price,.quote-mark,.option-icon,.note-strip .icon,.faq-item summary,.vf-root .faq-item summary,.show-tag,.part-tag,.foot-head,.vf-root .show-tag,.vf-root .part-tag{font-family:"Source Serif 4",Georgia,serif!important}
+.eyebrow,.vf-root .eyebrow,.show-tag,.part-tag,.vf-root .show-tag,.vf-root .part-tag{font-weight:600!important;letter-spacing:.08em!important;font-size:13px!important}
+.mobile-dropdown-label,.mobile-menu-content>a{font-weight:600!important;text-transform:none!important;letter-spacing:-.01em!important}
+.faq-item summary,.vf-root .faq-item summary{font-weight:500!important;text-transform:none!important;letter-spacing:0!important}
+.equip-num,.step-num,.price{font-weight:600!important;letter-spacing:-.01em!important}
+
+/* ===== Två knapptyper på hela sajten =====
+   1) Huvudknapp: fylld guld/eld – för den viktigaste handlingen (boka, skicka, ring).
+   2) Sekundär knapp: konturknapp – för "läs mer", "se biblioteket" o.d. */
+.btn-primary,.nav-cta,.call-btn,.btn-dark,button.btn-primary{display:inline-flex!important;align-items:center;justify-content:center;gap:.5em;background:var(--fire-gold,linear-gradient(90deg,#ff8a1f,#ffc94a))!important;color:#1b0800!important;border:0!important;border-radius:3px!important;padding:14px 28px!important;font:700 15px/1.2 "Work Sans",sans-serif!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;white-space:nowrap;box-shadow:0 6px 22px -10px rgba(255,170,40,.7)!important;transition:transform .2s,filter .2s!important;cursor:pointer}
+.btn-primary:hover,.nav-cta:hover,.call-btn:hover,.btn-dark:hover{transform:translateY(-2px);filter:brightness(1.06);color:#1b0800!important}
+.nav-cta{padding:11px 22px!important;font-size:14px!important}
+.btn-ghost,.show-body a,.ticket-body a,.filmstrip-cta a,.light-sec .show-rows .show-body a{display:inline-flex!important;align-items:center;justify-content:center;gap:.5em;background:transparent!important;color:var(--gold-light,#ffd975)!important;border:1.5px solid var(--gold-deep,#d9a441)!important;border-radius:3px!important;padding:13px 26px!important;font:600 15px/1.2 "Work Sans",sans-serif!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;box-shadow:none!important;transition:border-color .2s,color .2s,background .2s!important}
+.btn-ghost:hover,.show-body a:hover,.ticket-body a:hover,.filmstrip-cta a:hover{border-color:var(--gold,#ffc94a)!important;color:var(--gold,#ffc94a)!important;background:rgba(255,201,74,.06)!important}
+.light-sec .btn-ghost,.light-sec .show-rows .show-body a,.theme-light .btn-ghost,.theme-light .show-body a,.light .btn-ghost{color:#1b0800!important;border-color:#1b0800!important}
+.light-sec .btn-ghost:hover,.light-sec .show-rows .show-body a:hover,.theme-light .btn-ghost:hover,.theme-light .show-body a:hover{background:rgba(27,8,0,.06)!important}
+@media (max-width:760px){
+.btn-primary,.call-btn,.btn-dark,.btn-ghost,.show-body a,.ticket-body a,.filmstrip-cta a,.light-sec .show-rows .show-body a{padding:12px 20px!important;font-size:14px!important}
+.nav-cta{padding:10px 18px!important;font-size:13px!important}
+}
+
+/* ===== Hero: alltid 90 % av skärmhöjden ===== */
+.hero-full.hero-home{height:90vh!important;height:90svh!important;min-height:560px!important;max-height:none!important}
+
+/* ===== "Har synts på" – lugn logorad ===== */
+.vf-logos{display:flex;flex-direction:column;align-items:center;gap:28px;padding-top:clamp(40px,5vw,64px)}
+.vf-logos .vf-mono{margin:0;width:auto;text-align:center}
+.vf-logos .logos{display:grid;grid-template-columns:repeat(3,auto);align-items:center;justify-content:center;gap:0;width:100%}
+.vf-logos .logo-slot{display:flex;align-items:center;justify-content:center;gap:12px;width:auto;height:56px;padding:0 clamp(28px,5vw,72px);background:none!important;border:0;border-radius:0;box-shadow:none!important;transform:none!important;opacity:.55;transition:opacity .25s}
+.vf-logos .logo-slot+.logo-slot{border-left:1px solid rgba(239,234,228,.14)}
+.vf-logos .logo-slot:hover{opacity:1}
+.vf-logos img{filter:none!important;mix-blend-mode:normal!important;opacity:1!important;width:auto;max-width:none}
+.vf-logos img.lg-sandra{height:40px}
+.vf-logos img.lg-fc{height:24px}
+.vf-logos .lg-og img{height:34px}
+.vf-logos .lg-og span{font:600 15px/1.05 "Source Serif 4",Georgia,serif;color:#fff;letter-spacing:.01em;text-align:left}
+@media (max-width:760px){
+.vf-logos .logos{grid-template-columns:1fr 1fr 1fr}
+.vf-logos .logo-slot{padding:0 10px;height:48px;gap:7px}
+.vf-logos img.lg-sandra{height:28px}.vf-logos img.lg-fc{height:15px}.vf-logos .lg-og img{height:24px}
+.vf-logos .lg-og span{font-size:11px}
+}
+
+/* ===== Artisterna – samma ljusa bakgrund som "Låt gästerna vara med" ===== */
+.about-clip.about-light{background:#f4ece0!important;clip-path:none;box-shadow:none;border:0;border-image:none;margin:0}
+.vf-root .about-light .section-head p{color:#4a3426}
+.vf-root .about-light .artist-card{background:#fffaf2;border-color:rgba(184,66,10,.18)}
+.vf-root .about-light .artist-body h3{color:#1b0800}
+.vf-root .about-light .artist-body p{color:#4a3426}
+.vf-root .about-light .artist-role{color:#b8420a}
+.about-light .taglist span{color:#b8420a}
+.about-light .taglist span:not(:first-child){border-left-color:rgba(184,66,10,.3)}
+
+/* ===== Eldshower: filtrera efter tillfälle ===== */
+.occ-filter{display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap;margin:0 0 36px}
+.occ-label{font:600 13px/1 "Work Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-light,#ffd975)}
+.occ-chips{display:flex;flex-wrap:wrap;gap:8px}
+.occ-chip{appearance:none;cursor:pointer;background:transparent;color:#e9dfd3;border:1px solid rgba(239,234,228,.22);border-radius:999px;padding:9px 16px;font:500 14px/1 "Work Sans",sans-serif;transition:background .2s,border-color .2s,color .2s}
+.occ-chip:hover{border-color:var(--gold-deep,#d9a441);color:#fff}
+.occ-chip.on{background:var(--gold,#ffc94a);border-color:var(--gold,#ffc94a);color:#1b0800}
+.occ-tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:2px 0 16px;padding:0}
+.occ-tags li{font:500 12.5px/1 "Work Sans",sans-serif;color:#e9dfd3;border:1px solid rgba(239,234,228,.18);border-radius:999px;padding:6px 11px}
+.occ-tags li.occ-for{border:0;padding:6px 4px 6px 0;color:var(--ink-dim,#a89c90);font-weight:400}
+.show-card.occ-hide{display:none!important}
+.show-card.occ-in{animation:occIn .35s ease both}
+@keyframes occIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:760px){
+.occ-filter{margin-bottom:24px;gap:12px}
+.occ-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px;width:calc(100% + 32px)}
+.occ-chips::-webkit-scrollbar{display:none}
+.occ-chip{white-space:nowrap;padding:9px 14px;font-size:13.5px}
+.occ-tags li{font-size:12px}
+}
+
+/* ===== Eldshower: bredare på stora skärmar, kompakta "passar för" ===== */
+#shower>.wrap{max-width:clamp(1140px,80vw,1680px)}
+@media (min-width:1100px){
+#shower .show-rows .show-card{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+#shower .show-rows .show-body{padding:clamp(32px,3vw,56px) clamp(32px,3.5vw,64px)}
+.vf-root #shower .show-rows .show-body p{max-width:56ch}
+}
+.occ-tags{display:block;margin:4px 0 18px;max-width:60ch;font:400 14px/1.6 "Work Sans",sans-serif;color:#e9dfd3}
+.occ-tags li{display:inline;border:0!important;padding:0!important;font:inherit!important;color:inherit}
+.occ-tags li:not(.occ-for):not(:last-child)::after{content:" · ";color:var(--gold-deep,#d9a441)}
+.occ-tags li.occ-for{display:block;font:600 12px/1 "Work Sans",sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-light,#ffd975)!important;margin-bottom:8px}
+.vf-root .occ-film{font-size:15px;border-left:2px solid var(--gold-deep,#d9a441);padding-left:14px;margin-top:-6px}
+.occ-film strong{color:#fff;font-weight:600}
+@media (max-width:760px){.occ-tags{font-size:13.5px}}
+.occ-tags li:not(.occ-for){white-space:nowrap}
+/* Showkort: namn → Passar för → lista */
+.vf-root #shower .show-rows .show-body h3.show-name{margin:0 0 18px}
+#shower .occ-tags{margin:0 0 18px}
+#shower .occ-tags li:not(.occ-for){display:inline-block}
+#shower .occ-tags li.occ-for{margin-bottom:8px}
+#shower .show-rows .show-meta{margin-bottom:18px}
+#shower .occ-tags li:not(.occ-for):not(:last-child)::after{content:"·";margin:0 .45em}
+/* Passar för – ren lista i kolumner */
+#shower .occ-list{margin:0 0 22px}
+#shower .occ-for{display:block;font:600 12px/1 "Work Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-light,#ffd975);margin-bottom:12px}
+#shower .occ-list ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:7px 24px}
+#shower .occ-list li{position:relative;padding-left:16px;font:400 14.5px/1.35 "Work Sans",sans-serif;color:#e9dfd3}
+#shower .occ-list li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--gold-deep,#d9a441)}
+@media (max-width:760px){#shower .occ-list ul{grid-template-columns:1fr 1fr;gap:6px 14px}#shower .occ-list li{font-size:13.5px}}
+#shower .occ-list ul{display:grid!important;grid-template-columns:repeat(2,minmax(0,max-content))!important;column-gap:40px!important}
+@media (max-width:760px){#shower .occ-list ul{grid-template-columns:1fr 1fr!important;column-gap:14px!important}}
+/* Ännu bredare eldshow-sektion med större bilder */
+#shower>.wrap{max-width:clamp(1140px,92vw,1880px)}
+@media (min-width:1100px){#shower .show-rows .show-card{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+/* Fotokredit alltid inne i bilden */
+.show-rows .show-img{position:relative;overflow:hidden}
+.show-rows .show-img .photo-credit{position:absolute;top:auto!important;bottom:10px!important;right:12px!important;left:auto;color:rgba(239,230,218,.85);text-shadow:0 1px 4px rgba(0,0,0,.95)}
+@media (min-width:1100px){#shower .show-rows .show-card:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
+#shower .show-rows .show-img{height:auto!important;align-self:stretch;max-height:none}
+#shower .show-rows .show-img>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#shower .show-rows .show-img{aspect-ratio:auto!important;min-width:0;width:auto}
+@media (max-width:760px){#shower .show-rows .show-img{aspect-ratio:16/10!important}}
+/* Visa mer av bilden: bildrutan är minst 3:2, texten centreras i höjdled */
+@media (min-width:761px){
+#shower .show-rows .show-img::before{content:"";display:block;padding-top:66.67%}
+#shower .show-rows .show-body{align-self:start}
+}
+
+/* ===== Enkla, professionella bakgrunder – inga bakgrundsbilder ===== */
+.vf-root .bg-rok,.vf-root .bg-rok2,.vf-root .bg-eld,.vf-root .bg-eld2,.vf-root .bg-barn,
+.vf-root .bg-rok.lead-block,.vf-root .bg-rok2.lead-block,.vf-root .bg-eld2.lead-block,.vf-root .bg-barn.lead-block,
+.vf-root .gnistan-sec,.vf-root .corp-band.silver.bg-rok2,.vf-root .filmstrip.bg-eld2,.vf-root #ingar.bg-rok2,.vf-root #faq.bg-barn,
+.vf-root.silver .bg-eld,.vf-root.silver .bg-rok,.vf-root.silver .bg-rok2,.vf-root.silver .bg-eld2,.vf-root.silver .bg-barn,
+.vf-root.led .bg-eld,.vf-root.led .bg-rok,.vf-root.led .bg-rok2,.vf-root.led .bg-eld2,.vf-root.led .bg-barn,
+.vf-root.props .bg-eld,.vf-root.props .bg-rok,.vf-root.props .bg-rok2,.vf-root.props .bg-eld2,.vf-root.props .bg-barn{background-image:none!important;background-color:#0e0c0b!important}
+.vf-root .bg-rok2,.vf-root .bg-eld2,.vf-root .bg-rok,.vf-root #ingar.bg-rok2,.vf-root .corp-band.silver.bg-rok2,.vf-root .filmstrip.bg-eld2,.vf-root .gnistan-sec{background-color:#161311!important}
+.vf-root .hero-inline.no-photo .hero-bg{background:#0e0c0b!important}
+.bg-rok::before,.bg-rok2::before,.bg-eld::before,.bg-eld2::before,.bg-barn::before,
+.bg-rok::after,.bg-rok2::after,.bg-eld::after,.bg-eld2::after,.bg-barn::after{display:none!important;background:none!important}
+/* Neutral text och bakgrund även på tema-sidorna (Styltmingel, Prova på, Företag, Klimax) */
+.vf-root.led,.vf-root.props,.vf-root.silver{--bg:#0e0c0b;--bg-alt:#161311;--ink-dim:#d8d0c4}
+.led .rule,.led .part-card,.props .rule,.props .part-card{background:#161311;border-color:rgba(239,234,228,.12)}
+.led .lower-fire,.props .lower-fire{border-image:linear-gradient(90deg,transparent,var(--gold-deep,#d9a441) 15%,#e8a33a 50%,var(--gold-deep,#d9a441) 85%,transparent) 1;box-shadow:none}
+.vf-root.show-page.silver{--ink-dim:#d8d0c4}
+.vf-root .corp-band .corp-inner p,.vf-root.silver .rule p,.vf-root.silver .part-body p{color:#d8d0c4}
+
+/* ===== Benjamins feedback 1 dec ===== */
+/* Bokaknappen syns tydligt på den orange bokningsrutan */
+.vf-root .ctaband .btn-dark,.vf-root .ctaband .btn-primary,.vf-root .ctaband a.btn-ghost{background:#1b0800!important;color:#ffe9c2!important;border:1px solid #1b0800!important;box-shadow:0 6px 18px rgba(27,8,0,.28)!important}
+.vf-root .ctaband .btn-dark:hover,.vf-root .ctaband .btn-primary:hover,.vf-root .ctaband a.btn-ghost:hover{background:#000!important;color:#fff!important}
+/* Bildremsan rullar lugnare och stannar när man håller över den */
+.filmrow{animation-duration:120s!important}
+/* En dagsplan i stället för två */
+.day-plan.day-plan-single{grid-template-columns:minmax(0,620px)!important;justify-content:center}
+/* Fyra korta klipp */
+.clips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.clip{margin:0}
+.clip-frame{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:3px;background:#161311;border:1px solid rgba(255,201,74,.18)}
+.clip-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.clip figcaption{margin-top:12px;font:500 19px/1.2 "Source Serif 4",Georgia,serif;color:var(--ink,#f5eee3)}
+@media (max-width:760px){.clips{grid-template-columns:1fr 1fr;gap:12px}.clip figcaption{font-size:16px;margin-top:8px}}
+
+/* ===== Mattias feedback 1 dec ===== */
+/* Rullgardinsmenyer: lika tunna linjer mellan alla val */
+.vf-root .dropdown>li{border:0!important;border-left:1px solid rgba(255,201,74,.2)!important;border-right:1px solid rgba(255,201,74,.2)!important;border-radius:0!important;box-shadow:none!important}
+.vf-root .dropdown>li:first-child{border-top:1px solid rgba(255,201,74,.2)!important;border-radius:3px 3px 0 0!important}
+.vf-root .dropdown>li:last-child{border-bottom:1px solid rgba(255,201,74,.2)!important;border-radius:0 0 3px 3px!important;box-shadow:0 14px 30px rgba(0,0,0,.4)!important}
+.vf-root .dropdown>li+li{border-top:1px solid rgba(255,201,74,.12)!important}
+/* Citat med mer kraft, särskilt på mobil */
+.vf-root .vf-quotes blockquote p{font:italic 400 clamp(22px,2.2vw,28px)/1.42 "Source Serif 4",Georgia,serif;letter-spacing:-.005em}
+.vf-quotes blockquote p::before{content:"\201C";display:block;font:400 64px/0.6 "Source Serif 4",Georgia,serif;color:var(--gold,#ffc94a);margin-bottom:14px}
+.vf-quotes blockquote p::after{content:""}
+@media (max-width:760px){
+.vf-root .vf-quotes blockquote p{font-size:23px;line-height:1.38}
+.vf-quotes blockquote{padding-left:18px;border-left:2px solid var(--gold-deep,#d9a441)}
+.vf-quotes .wrap{gap:48px}
+}
+/* Tidigare shower: bildkarusell i toppen */
+.bib-hero{position:relative;height:72vh;height:72svh;min-height:420px;max-height:860px;overflow:hidden;background:#0e0c0b;isolation:isolate}
+.bib-slides{position:absolute;inset:0}
+.bib-slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.1s ease}
+.bib-slide.is-on{opacity:1;z-index:1}
+.bib-slide img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.04);transition:transform 6s ease}
+.bib-slide.is-on img{transform:scale(1)}
+.bib-slide .photo-credit{position:absolute;right:16px;bottom:16px;z-index:3}
+.bib-hero::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(0deg,rgba(14,12,11,.85) 0%,rgba(14,12,11,0) 38%)}
+.bib-hero-text{position:absolute;left:0;right:0;bottom:clamp(28px,5vw,56px);z-index:3}
+.vf-root .bib-hero-text h1{margin:0;font-size:clamp(34px,4.4vw,60px);line-height:1.05;color:#fff}
+.bib-nav{position:absolute;top:50%;z-index:4;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(14,12,11,.45);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.bib-nav:hover{background:rgba(14,12,11,.75)}
+.bib-nav svg{width:22px;height:22px}
+.bib-prev{left:clamp(12px,2vw,28px)}.bib-next{right:clamp(12px,2vw,28px)}
+.bib-dots{position:absolute;z-index:4;right:clamp(20px,4vw,48px);bottom:clamp(36px,5.4vw,66px);display:flex;gap:8px}
+.bib-dot{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.4);cursor:pointer}
+.bib-dot.is-on{background:var(--gold,#ffc94a)}
+@media (max-width:760px){.bib-hero{height:56svh;min-height:340px}.bib-nav{width:40px;height:40px}.bib-dots{left:20px;right:auto;bottom:16px}.bib-hero-text{bottom:40px}.bib-slide .photo-credit{top:12px;bottom:auto;right:12px}}
+/* Aktiv sida i menyn: helgul bakgrund */
+.vf-root .navlinks>li>a.active{background:var(--gold,#ffc94a);color:#1b0800!important;padding:8px 12px;margin:-8px -2px;border-radius:3px}
+.vf-root .navlinks>li>a.active::after{display:none!important}
+.vf-root .navlinks>li>a.active .caret,.vf-root .navlinks>li>a.active svg{color:#1b0800;stroke:#1b0800}
+/* Galleri: hela rutan växer vid hovring, kanterna försvinner inte */
+.vf-root .masonry figure,.vf-root .gallery-masonry figure{transition:transform .3s ease,box-shadow .3s ease}
+.vf-root .masonry figure:hover,.vf-root .gallery-masonry figure:hover{transform:scale(1.035);z-index:3;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+.vf-root .masonry figure:hover img,.vf-root .gallery-masonry figure:hover img{transform:none!important}
+/* Show-sidor: längd, artister och yta som ikonrutor */
+.fact-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0 20px;max-width:720px}
+.fact-tile{display:flex;align-items:flex-start;gap:12px;padding:16px;border:1px solid rgba(255,201,74,.22);border-radius:4px;background:rgba(255,255,255,.025)}
+.fact-ic{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,201,74,.12);color:var(--gold,#ffc94a)}
+.fact-ic svg{width:21px;height:21px}
+.fact-l{display:block;font:600 11.5px/1 "Work Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim,#b8aa9c);margin:2px 0 6px}
+.vf-root .fact-tile b{display:block;font:500 19px/1.2 "Source Serif 4",Georgia,serif;color:#fff}
+.fact-sub{display:block;font:400 13px/1.35 "Work Sans",sans-serif;color:var(--ink-dim,#b8aa9c);margin-top:4px}
+.light-sec .fact-tile,.theme-light .fact-tile{background:#fffaf2;border-color:rgba(184,66,10,.2)}
+.vf-root .light-sec .fact-tile b{color:#1b0800}
+@media (max-width:640px){.fact-tiles{grid-template-columns:1fr;gap:8px}.fact-tile{padding:12px 14px;align-items:center}}
+/* Prova på: Passar för i hero-kortet */
+.hero-occ{margin:4px 0 22px}
+.vf-root .hero-occ ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,max-content);gap:7px 26px}
+.vf-root .hero-occ li{position:relative;padding-left:16px;font:400 14.5px/1.35 "Work Sans",sans-serif;color:var(--ink,#f5eee3)}
+.vf-root .hero-occ li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--gold-deep,#d9a441)}
+.hero-occ .occ-for{display:block;font:600 12px/1 "Work Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-light,#ffd975);margin-bottom:12px}
+.vf-root .hero-aside{margin:18px 0 0;font-size:14px;color:var(--ink-dim,#b8aa9c)}
+@media (max-width:760px){.vf-root .hero-occ ul{grid-template-columns:1fr 1fr;gap:6px 14px}}
+.equip-grid.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:760px){.equip-grid.five{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kit-grid .equip-num{font-size:24px!important}
+/* Skapande skola och andra ljusa sidor: bakgrundssektioner blir ljusa, så rubriker och text får kontrast */
+.vf-root.theme-light .bg-rok,.vf-root.theme-light .bg-rok2,.vf-root.theme-light .bg-eld,.vf-root.theme-light .bg-eld2,.vf-root.theme-light .bg-barn{background-color:#f2e8d9!important}
+/* Tid/Tillval-etiketten i stegkorten uppe i högra hörnet */
+.theme-light .step{position:relative}
+.theme-light .step .step-meta{position:absolute;top:22px;right:22px;margin:0;padding:5px 10px;border-radius:999px;background:#f2e8d9;color:#1d3433;font-size:11.5px}
+/* Länkar på ljus bakgrund: mörk orange med tydlig kontrast */
+.vf-root .light-sec a:not([class*="btn"]):not(.show-body a),.vf-root.theme-light main a:not([class*="btn"]):not(.nav-cta),.vf-root .light-sec .link-decoration,.vf-root .light-sec .more-link{color:#a33a06!important;text-decoration-color:rgba(163,58,6,.45)}
+.vf-root .light-sec a:not([class*="btn"]):hover{color:#7a2a03!important}
+/* Boka: kopieringsknappar ihopsatta med numret/mejlen */
+.copy-join{gap:0!important;align-items:stretch}
+.copy-join .call-btn,.copy-join .mail-btn{border-radius:3px 0 0 3px!important}
+.copy-join .copy-btn{width:46px!important;height:auto!important;border-radius:0 3px 3px 0!important;border:0!important;border-left:1px solid rgba(27,8,0,.25)!important;background:#ffc94a!important;color:#1b0800!important}
+.copy-join .copy-btn:hover{background:#ffd975!important}
+.copy-join .copy-btn svg{width:17px;height:17px}
+.copy-mail{margin-top:10px}
+.vf-root .mail-btn{display:inline-flex;align-items:center;padding:12px 20px;font:600 14px/1.2 "Work Sans",sans-serif;color:#ffe9c2;background:transparent;border:1px solid rgba(255,201,74,.55);border-right:0;text-decoration:none}
+.vf-root .mail-btn:hover{background:rgba(255,201,74,.1);color:#fff}
+.copy-mail .copy-btn{background:transparent!important;color:var(--gold,#ffc94a)!important;border:1px solid rgba(255,201,74,.55)!important}
+.copy-mail .copy-btn:hover{background:rgba(255,201,74,.12)!important}
+/* Boka: kryssrutorna i ett rakt rutnät */
+.form-card .check-grid{display:grid!important;column-count:auto!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.form-card .check{margin:0!important;height:100%;min-height:48px}
+@media (max-width:880px){.form-card .check-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.form-card .check-grid{grid-template-columns:1fr}}
+/* Boka: info som vanlig text och skicka-knappen sist, till höger */
+.form-info{margin-top:6px!important}
+.form-card .submit-row{justify-content:flex-end;margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,201,74,.14)}
+.form-card .submit-row .submit-note{order:-1}
+@media (max-width:560px){.form-card .submit-row{flex-direction:column-reverse;align-items:stretch;text-align:center}.form-card .submit-row .btn-primary{width:100%}}
+.policy-link{color:inherit!important;text-decoration:underline;text-decoration-color:rgba(255,201,74,.5);text-underline-offset:3px}
+.policy-link:hover b{color:var(--gold,#ffc94a)}
+
+/* ===== Typografi: en textfont, en rubrikfont, tre textstorlekar ===== */
+/* Textfont: Work Sans överallt. Rubrikfont: Source Serif 4. Logotypen behåller sin egen. */
+.vf-root,.vf-root *:not(svg):not(path){font-family:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif!important}
+.vf-root.vf-root.vf-root h1,.vf-root.vf-root.vf-root h2,.vf-root.vf-root.vf-root h3,.vf-root.vf-root.vf-root h4,.vf-root.vf-root.vf-root .h1-title,.vf-root.vf-root.vf-root .vf-quotes blockquote p,.vf-root.vf-root.vf-root .vf-quotes blockquote p::before,.vf-root.vf-root.vf-root .fact-tile b,.vf-root.vf-root.vf-root .equip-num,.vf-root.vf-root.vf-root .step-num,.vf-root.vf-root.vf-root .price,.vf-root.vf-root.vf-root .clip figcaption,.vf-root.vf-root.vf-root .faq-item summary,.vf-root.vf-root.vf-root .vf-facts b,.vf-root.vf-root.vf-root .vf-facts strong{font-family:"Source Serif 4",Georgia,serif!important}
+.vf-root.vf-root.vf-root .brand,.vf-root.vf-root.vf-root .brand *{font-family:"Bebas Neue",sans-serif!important}
+/* Tre storlekar för brödtext */
+.vf-root{--t-body:16px;--t-lead:19px;--t-small:14px;--t-dim:#b3a79b}
+.vf-root.theme-light{--t-dim:#5d6966}
+.vf-root main p,.vf-root main li,.vf-root main label,.vf-root main input,.vf-root main textarea,.vf-root main .check,.vf-root .faq-item p{font-size:var(--t-body)}
+.vf-root main .lead,.vf-root .section-head>p,.vf-root .hero-split .lead{font-size:var(--t-lead)!important;line-height:1.55}
+.vf-root .helper,.vf-root .submit-note,.vf-root .privacy-note,.vf-root .call-alt,.vf-root .side-note,.vf-root .hero-aside,.vf-root .fact-sub,.vf-root .photo-credit,.vf-root .optional,.vf-root .vf-quotes blockquote div,.vf-root .equip-label,.vf-root .step-meta,.vf-root .occ-list li,.vf-root .equip-note,.vf-root .compare-foot,.vf-root .vf-footer p,.vf-root .vf-footer li,.vf-root .vf-footer a{font-size:var(--t-small)!important}
+.vf-root .helper,.vf-root .submit-note,.vf-root .privacy-note,.vf-root .optional,.vf-root .side-note,.vf-root .hero-aside{color:var(--t-dim)!important;opacity:1!important}
+/* Etiketter (små versaler) – en gemensam stil */
+.vf-root .eyebrow,.vf-root .occ-for,.vf-root .fact-l,.vf-root .vf-mono,.vf-root .occ-label,.vf-root .tl-when{font:600 12px/1.2 "Work Sans",sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase}
+/* Formulär: etiketter och fält i samma stil */
+.vf-root .form-card label:not(.check):not(.file-btn),.vf-root .form-card legend{font:500 15px/1.4 "Work Sans",sans-serif!important;color:var(--ink,#f5eee3)}
+.vf-root .form-card input,.vf-root .form-card textarea{font:400 16px/1.4 "Work Sans",sans-serif!important}
+.vf-root .check span{font-size:15px!important}
+/* Accenttext: viktiga ord i guld i stället för fetstil */
+.vf-root main p b.accent,.vf-root main p strong.accent{color:var(--gold,#ffc94a);font-weight:600}
+
+/* Menyn: en rad, samma storlek */
+.vf-root .navlinks>li>a{white-space:nowrap;font-size:14.5px!important}
+.vf-root .navlinks{gap:clamp(14px,1.8vw,28px)!important}
+.vf-root .navlinks>li>a.active{padding:7px 11px;margin:-7px -4px}
+.vf-root .hero-aside a{color:var(--gold,#ffc94a);text-decoration:underline;text-underline-offset:3px}
+.vf-root.vf-root.vf-root h1,.vf-root.vf-root.vf-root h2{font-weight:500!important;letter-spacing:-.015em}
+.vf-root.vf-root.vf-root h3{font-weight:500!important}
+
+/* ===== Hero: video och text som alltid får plats ===== */
+.hero-bg .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hero-full.hero-home{height:auto!important;min-height:90vh!important;min-height:90svh!important}
+.vf-root .hero-full.hero-home h1{font-size:clamp(48px,min(7.5vw,11vh),118px)!important}
+@media (max-width:760px){.vf-root .hero-full.hero-home h1{font-size:clamp(44px,12vw,64px)!important}}
+.vf-nav .brand-mark{height:40px}
+/* Bildremsan: plats för att rutan växer vid hovring, så ramen inte klipps */
+.filmstrip-viewport{padding:12px 0!important;margin:-12px 0!important}
+.filmrow figure{transform-origin:center center}
+.filmrow figure:hover{border-color:var(--gold,#ffc94a)!important;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+/* Frågor: ingen gul ruta efter musklick, bara vid tangentbordsnavigering */
+.vf-root .faq-item summary:focus{outline:none;box-shadow:none}
+.vf-root .faq-item summary:focus-visible{outline:2px solid var(--gold,#ffc94a);outline-offset:3px}
+.vf-root .faq-points{margin:0 0 14px;padding:0 0 0 2px;list-style:none;display:grid;gap:8px}
+.vf-root .faq-points li{position:relative;padding-left:18px;color:inherit}
+.vf-root .faq-points li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--gold-deep,#d9a441)}
+/* Mobilmenyn: Boka-knappen intill hamburgaren, inte mitt i raden */
+@media (max-width:1023px){
+.vf-nav-inner{gap:14px}
+.vf-nav-inner>.brand{margin-right:auto}
+.vf-nav-inner>.mobile-cta{margin-left:auto}
+}
+@media (max-width:480px){
+.vf-nav-inner{gap:6px!important;padding-left:14px!important;padding-right:10px!important}
+.vf-nav-inner>.mobile-cta{padding:9px 13px!important;font-size:13px!important}
+.vf-nav .brand-mark{height:34px}
+}
+@media (max-width:1023px){.vf-nav-inner>.mobile-cta{margin-right:14px}}
+@media (max-width:400px){.vf-nav-inner>.mobile-cta{margin-right:8px}.vf-nav .brand{font-size:22px;gap:6px}}
+/* Rullgardinsmenyn stängs direkt när man klickat på en länk */
+.has-dropdown.dd-off .dropdown{display:none!important}
+.has-dropdown.dd-off .caret{transform:none!important}
+/* Inledningstext direkt under heron (heron har bara rubrik, fakta och knapp) */
+.vf-root .page-intro{padding:clamp(40px,6vw,72px) 0 0!important;background:transparent}
+.vf-root .page-intro .wrap{max-width:820px}
+.vf-root .page-intro p.lead{font-size:clamp(18px,1.6vw,21px)!important;line-height:1.6;color:var(--ink,#f5eee3);margin:0 0 14px}
+.vf-root .page-intro .hero-occ{margin:22px 0 6px}
+.vf-root .page-intro+.section{padding-top:clamp(40px,6vw,72px)}
+.vf-root.theme-light .page-intro p.lead{color:#1d3433}
+/* Tidigare shower: mindre fotokredit i rutnäten */
+.vf-root.vf-root .masonry .photo-credit,.vf-root.vf-root .ig-grid .photo-credit,.vf-root.vf-root .gallery-masonry .photo-credit{font-size:clamp(9.5px,.42vw + 7.6px,14px)!important;line-height:1.2;padding:.25em .5em;right:.5em;bottom:.5em;letter-spacing:.01em;max-width:calc(100% - 12px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Boka: intressen i hopfällbara grupper */
+.pick{display:grid;gap:8px}
+.pick>.check{min-height:52px}
+.pick-group{border:1px solid rgba(255,201,74,.2);border-radius:4px;background:rgba(255,255,255,.015)}
+.pick-group[open]{border-color:rgba(255,201,74,.38)}
+.pick-group summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:15px 16px;font:500 15.5px/1.3 "Work Sans",sans-serif;color:var(--ink,#f5eee3)}
+.pick-group summary::-webkit-details-marker{display:none}
+.pick-group summary:focus{outline:none}
+.pick-group summary:focus-visible{outline:2px solid var(--gold,#ffc94a);outline-offset:2px}
+.pick-count{margin-left:auto;font-size:13px;color:var(--gold,#ffc94a)}
+.pick-caret{width:18px;height:18px;color:var(--gold,#ffc94a);transition:transform .2s;flex:0 0 auto}
+.pick-group:not(.has-picks) .pick-caret{margin-left:auto}
+.pick-group[open] .pick-caret{transform:rotate(180deg)}
+.form-card .pick-group .check-grid{padding:0 12px 12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:480px){.form-card .pick-group .check-grid{grid-template-columns:1fr}}
+/* Boka: valda alternativ visas under grupperna */
+.pick-chosen{margin-top:12px;padding:12px 14px;border:1px dashed rgba(255,201,74,.35);border-radius:4px}
+.pick-chosen[hidden]{display:none}
+.pick-chosen-l{display:block;font:600 12px/1 "Work Sans",sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-light,#ffd975);margin-bottom:10px}
+.pick-chosen ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.pick-chip{appearance:none;display:inline-flex;align-items:center;gap:8px;padding:7px 10px 7px 12px;border-radius:999px;border:1px solid var(--gold,#ffc94a);background:rgba(255,201,74,.12);color:#fff;font:500 14px/1.2 "Work Sans",sans-serif;cursor:pointer}
+.pick-chip svg{width:14px;height:14px;color:var(--gold,#ffc94a)}
+.pick-chip:hover{background:rgba(255,201,74,.22)}
+/* Boka: frågetecken med förklaring */
+.check-wrap{position:relative;display:block}
+.check-wrap>.check{padding-right:52px!important;height:100%}
+.pick-info{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,201,74,.5);background:transparent;color:var(--gold,#ffc94a);font:600 14px/1 "Work Sans",sans-serif;cursor:pointer;display:grid;place-items:center;padding:0;transition:background .2s}
+.pick-info:hover,.pick-info:focus-visible{background:rgba(255,201,74,.15);outline:none}
+.pick-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px}
+.pick-modal[hidden]{display:none}
+.pick-modal-bg{position:absolute;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(3px)}
+.pick-modal-box{position:relative;width:min(460px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#161311;border:1px solid rgba(255,201,74,.3);border-radius:6px;box-shadow:0 24px 60px rgba(0,0,0,.6);animation:pmIn .22s ease}
+@keyframes pmIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.pick-modal-img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.pick-modal-body{padding:20px 22px 24px}
+.vf-root .pick-modal-body h3{margin:0 0 8px;font-size:24px;color:#fff}
+.vf-root .pick-modal-body p{margin:0;font-size:16px;line-height:1.6;color:#e9dfd3}
+.pick-modal-x{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(14,12,11,.7);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:1}
+.pick-modal-x svg{width:18px;height:18px}
+.pick-modal-fig{position:relative}
+.pick-modal-credit{position:absolute;right:10px;bottom:8px;font:400 12px/1 "Work Sans",sans-serif;color:rgba(239,230,218,.85);text-shadow:0 1px 4px rgba(0,0,0,.95)}
+.pick-modal-credit[hidden]{display:none}
+/* Diskretare fotokredit i modaler (frågetecken-rutan och bildvisaren) */
+.pick-modal-credit{font-size:10.5px!important;color:rgba(239,230,218,.5)!important;text-shadow:0 1px 3px rgba(0,0,0,.8)!important;right:8px!important;bottom:6px!important;letter-spacing:.02em}
+.vf-root #lb-credit,.vf-root .lb-credit,#lb-credit{font-size:11px!important;color:rgba(239,230,218,.5)!important;opacity:1}
+.vf-root #lb-credit:hover,#lb-credit:hover{color:rgba(239,230,218,.85)!important}
+.pick-modal-fig[hidden]{display:none}
+.pick-modal.no-img .pick-modal-body{padding-top:26px;padding-right:56px}
+.hero-inline.hero-boka .hero-bg img{object-position:62% 35%}
+.hero-inline.hero-omoss .hero-bg img{object-position:50% 40%}
+/* Inledningen under heron linjerar med resten av sidan (vänster), inte centrerad */
+.vf-root .page-intro .wrap{max-width:var(--wrap,1140px)!important}
+.vf-root .page-intro .wrap>*{max-width:760px}
+.vf-root .page-intro .hero-occ{margin:28px 0 10px;padding-top:24px;border-top:1px solid rgba(255,201,74,.16)}
+.vf-root .page-intro .hero-aside{margin-top:18px}
+.vf-root .pa-intro{align-items:start!important}
+.vf-root .pa-intro-text{padding-top:6px}
+.vf-root .page-intro{background:transparent!important}
+.vf-root .page-intro+.hero-divider,.vf-root .page-intro+div+section{margin-top:0}
+/* Brödsmulor ligger ovanpå bilden i heron */
+.hero-inline,.hero-wide{position:relative}
+@media (min-width:761px){.hero-split .hero-photo{position:relative}}
+.vf-root .breadcrumb.bc-over{position:absolute;z-index:4;top:16px;left:18px;margin:0;padding:6px 11px;border-radius:999px;background:rgba(14,12,11,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);font-size:13px;line-height:1.2;color:#e9dfd3}
+.vf-root .breadcrumb.bc-over a{color:#e9dfd3;text-decoration:none}
+.vf-root .breadcrumb.bc-over a:hover{color:#fff}
+.vf-root .hero-inline>.breadcrumb.bc-over,.vf-root .hero-wide>.breadcrumb.bc-over{top:18px;left:max(18px,calc((100% - 1140px)/2 + 32px))}
+@media (max-width:760px){.vf-root .breadcrumb.bc-over{top:10px;left:10px;font-size:12px;padding:5px 9px}}
+
+/* ===== Meny + hero = 95 % av skärmhöjden på alla sidor ===== */
+:root{--navh:77px}
+@media (max-width:1023px){:root{--navh:81px}}
+.vf-root .hero-full.hero-home{height:95vh!important;height:95svh!important;min-height:520px!important}
+.vf-root .hero-inline{height:calc(95vh - var(--navh) - 20px)!important;height:calc(95svh - var(--navh) - 20px)!important;min-height:420px}
+.vf-root .hero-wide{height:calc(95vh - var(--navh))!important;height:calc(95svh - var(--navh))!important;min-height:440px}
+.vf-root .bib-hero{height:calc(95vh - var(--navh))!important;height:calc(95svh - var(--navh))!important;max-height:none!important;min-height:400px}
+.vf-root.theme-light main>.hero:first-child,.vf-root .hero-simple{min-height:calc(95vh - var(--navh));min-height:calc(95svh - var(--navh));display:grid;align-items:center}
+@media (min-width:761px){
+.vf-root .hero-split{height:calc(95vh - var(--navh));height:calc(95svh - var(--navh));min-height:480px;padding:24px 0!important;display:flex;align-items:stretch}
+.vf-root .hero-split .hero-split-grid{width:100%;height:100%;align-items:stretch}
+.vf-root .hero-split .hero-split-grid>div:first-child{display:flex;flex-direction:column;justify-content:center}
+.vf-root .hero-split .hero-split-grid .hero-photo{aspect-ratio:auto;height:100%}
+.vf-root .hero-split .hero-photo img{width:100%;height:100%;object-fit:cover}
+}
+@media (max-width:760px){
+.vf-root .hero-inline{height:calc(95svh - var(--navh) - 10px)!important}
+.vf-root .hero-split{padding:0!important}
+.vf-root .hero-split .hero-split-grid{min-height:calc(95vh - var(--navh) - 10px);min-height:calc(95svh - var(--navh) - 10px)}
+}
+@media (min-width:761px){.vf-root .hero-split .hero-split-grid>div:first-child{align-items:flex-start}}
+@media (max-width:760px){.vf-root.theme-light .hero .btn-ghost{color:#fff!important;border-color:rgba(255,255,255,.7)!important;background:rgba(0,0,0,.25)!important}}
+
+/* ===== 2026-12-05 b: hero-split som overlay ända upp till 880px (inget staplat läge) ===== */
+@media (max-width:760px){.vf-root .hero-split .hero-split-grid{align-items:stretch}}
+@media (min-width:761px) and (max-width:880px){
+.vf-root .hero-split{height:auto;padding:0!important;display:block}
+.vf-root .hero-split .hero-split-grid{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;position:relative;height:auto;min-height:calc(95vh - var(--navh) - 10px);min-height:calc(95svh - var(--navh) - 10px);margin:10px 10px 0;padding:0;border-radius:var(--radius);overflow:hidden;gap:0;max-width:none}
+.vf-root .hero-split .hero-split-grid .hero-photo{position:absolute;inset:0;height:auto;aspect-ratio:auto;border-radius:0;z-index:0}
+.vf-root .hero-split .hero-split-grid .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,8,6,.1) 0%,rgba(13,8,6,.45) 35%,rgba(13,8,6,.92) 78%);pointer-events:none}
+.vf-root .hero-split .hero-split-grid .hero-photo .photo-credit{top:10px;bottom:auto;right:10px;z-index:2}
+.vf-root .hero-split .hero-split-grid>div:first-child{position:relative;z-index:1;display:block;padding:150px 28px 32px}
+.vf-root .hero-split-grid p.lead{color:#e8dfd3;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.vf-root .hero-split-grid h1{text-shadow:0 2px 18px rgba(0,0,0,.6)}
+}
+
+/* ===== Mobil: hero-wide utan tomrum – bilden fyller höjden ovanför texten ===== */
+@media (max-width:760px){
+.vf-root .hero-wide{display:flex!important;flex-direction:column;align-items:stretch}
+.vf-root .hero-wide-bg{position:relative;flex:1 1 auto;height:auto;min-height:240px}
+.vf-root .hero-wide-inner{flex:none;padding:8px 20px 22px}
+}
+
+/* ===== Mobilmenyn kompaktare så att "Boka show" syns utan att scrolla ===== */
+@media (max-width:1023px){
+.mobile-menu.open .mobile-menu-content{gap:12px!important;padding:16px 22px 20px!important}
+.mobile-menu-content>a:not(.mobile-cta),.mobile-dropdown-label{font-size:18px!important}
+.mobile-submenu{gap:7px!important;padding:8px 0 0 14px!important}
+.mobile-submenu a{font-size:14.5px!important}
+.mobile-menu-content a.mobile-cta{margin-top:4px;padding:11px 18px!important;font-size:14px!important}
+}
+
+/* ===== 2026-12-05 c: mobilmenyn – luftigare men fortfarande utan scroll ===== */
+@media (max-width:1023px){
+.mobile-menu.open .mobile-menu-content{gap:15px!important;padding:18px 22px 20px!important}
+.mobile-menu-content>a:not(.mobile-cta),.mobile-dropdown-label{font-size:16.5px!important}
+.mobile-submenu{gap:10px!important;padding:10px 0 0 14px!important}
+.mobile-submenu a{font-size:14.5px!important}
+}
+
+/* ===== Fotokrediteringar på mobil: små, max 45 % av bildens bredd ===== */
+@media (max-width:760px){
+.vf-root.vf-root.vf-root .photo-credit{font-size:8.5px!important;line-height:1.25!important;max-width:45%!important;white-space:normal!important;text-align:right;letter-spacing:.02em!important}
+}
+
+/* ===== Samma avstånd: hero → ingress → avgränsare → nästa sektion ===== */
+.vf-root{--gap-intro:clamp(40px,6vw,72px)}
+.vf-root .page-intro{padding-top:var(--gap-intro)!important}
+.vf-root .page-intro .wrap>:last-child{margin-bottom:0!important}
+.vf-root .page-intro+.hero-divider{margin-top:var(--gap-intro)!important;margin-bottom:0!important}
+.vf-root .page-intro+.hero-divider+section,.vf-root .page-intro+.hero-divider+div>section:first-child{padding-top:var(--gap-intro)!important;margin-top:0!important}
+
+/* ===== Brödsmulan alltid högst upp till vänster i heron, alla sidor ===== */
+.vf-root .hero-split{position:relative}
+.vf-root .hero-split>.breadcrumb.bc-over,.vf-root .hero-inline>.breadcrumb.bc-over,.vf-root .hero-wide>.breadcrumb.bc-over{top:16px!important;left:16px!important;right:auto!important}
+@media (max-width:880px){.vf-root .hero-split>.breadcrumb.bc-over,.vf-root .hero-inline>.breadcrumb.bc-over,.vf-root .hero-wide>.breadcrumb.bc-over{top:20px!important;left:20px!important}}
+@media (min-width:881px){.vf-root .hero-split>.breadcrumb.bc-over{top:24px!important;left:max(16px,calc((100% - 1140px)/2 + 32px))!important}}
+
 </style>
 <style>.lightbox[hidden]{display:none}.form-status{margin:14px 0 0;font-size:15px}.form-status-error{color:#ff9a7a}.form-status a{color:inherit;text-decoration:underline}.form-thanks{padding:28px 0;text-align:center}.form-thanks h3{font-size:26px;margin:0 0 10px}.form-thanks p{color:#e8dfd3;margin:0}button[disabled]{opacity:.6;cursor:wait}</style>
 </head>
 <body>
+<div id="vf-loader" aria-hidden="true"><span></span></div>
 
 <div class="vf-root theme-light">
 <nav class="vf-nav" aria-label="Huvudmeny"><div class="vf-nav-inner"><a class="brand" href="index.html"><img class="brand-mark" src="bilder/symbol.png" alt=""><span class="brand-word">Vilda<span>Flammor</span></span></a>
-<ul class="navlinks"><li class="has-dropdown"><a href="index.html">Eldshower <svg class="caret" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg></a><ul class="dropdown"><li><a href="signaturshowen.html">Signaturshowen</a></li><li><a href="signaturshowen.html#gnistan">Gnistan</a></li><li><a href="soloshowen.html">Soloshowen</a></li><li><a href="festens-klimax.html">Festens klimax</a></li><li><a href="att-overvinna-radsla.html">Att övervinna rädsla</a></li></ul></li><li class="has-dropdown"><a href="for-foretag.html#delar">Mingel &amp; prova på <svg class="caret" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg></a><ul class="dropdown"><li><a href="styltmingel.html">Styltmingel</a></li><li><a href="eldmingel.html">Eldmingel</a></li><li><a href="prova-pa-flowarts.html">Prova på flowarts</a></li></ul></li><li><a href="for-foretag.html">För företag</a></li><li><a href="skapande-skola.html" class="active">Skapande skola</a></li><li><a href="om-oss.html">Om oss</a></li><li><a href="bibliotek.html">Bibliotek</a></li></ul>
+<ul class="navlinks"><li class="has-dropdown"><a href="index.html">Eldshower <svg class="caret" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg></a><ul class="dropdown"><li><a href="signaturshowen.html">Signaturshowen</a></li><li><a href="gnistan.html">Gnistan</a></li><li><a href="soloshowen.html">Soloshowen</a></li><li><a href="grand-final.html">Grand final</a></li><li><a href="att-overvinna-radsla.html">Att övervinna rädsla</a></li></ul></li><li class="has-dropdown"><a href="styltmingel.html">Mingel &amp; prova på <svg class="caret" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg></a><ul class="dropdown"><li><a href="styltmingel.html">Styltmingel</a></li><li><a href="eldmingel.html">Eldmingel</a></li><li><a href="prova-pa-flowarts.html">Prova på flowarts</a></li></ul></li><li><a href="for-foretag.html">För företag</a></li><li><a href="skapande-skola.html" class="active">Skapande skola</a></li><li><a href="om-oss.html">Om oss</a></li><li><a href="bibliotek.html">Tidigare shower</a></li></ul>
 <a class="nav-cta" href="boka.html">Boka show</a>
 <button class="hamburger" type="button" aria-label="Öppna och stäng meny"><svg class="ic-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg><svg class="ic-close" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
-<div class="mobile-backdrop"></div><div class="mobile-menu"><nav class="mobile-menu-content" aria-label="Mobilmeny"><div><a href="index.html" class="mobile-dropdown-label">Eldshower</a><div class="mobile-submenu"><a href="signaturshowen.html">Signaturshowen</a><a href="signaturshowen.html#gnistan">Gnistan</a><a href="soloshowen.html">Soloshowen</a><a href="festens-klimax.html">Festens klimax</a><a href="att-overvinna-radsla.html">Att övervinna rädsla</a></div></div><div><a href="for-foretag.html#delar" class="mobile-dropdown-label">Mingel &amp; prova på</a><div class="mobile-submenu"><a href="styltmingel.html">Styltmingel</a><a href="eldmingel.html">Eldmingel</a><a href="prova-pa-flowarts.html">Prova på flowarts</a></div></div><a href="for-foretag.html">För företag</a><a href="skapande-skola.html" class="active current" aria-current="page">Skapande skola</a><a href="om-oss.html">Om oss</a><a href="bibliotek.html">Bibliotek</a> <a class="nav-cta mobile-cta" href="boka.html">Boka show</a></nav></div></nav>
+<div class="mobile-backdrop"></div><div class="mobile-menu"><nav class="mobile-menu-content" aria-label="Mobilmeny"><div><a href="index.html" class="mobile-dropdown-label">Eldshower</a><div class="mobile-submenu"><a href="signaturshowen.html">Signaturshowen</a><a href="gnistan.html">Gnistan</a><a href="soloshowen.html">Soloshowen</a><a href="grand-final.html">Grand final</a><a href="att-overvinna-radsla.html">Att övervinna rädsla</a></div></div><div><a href="styltmingel.html" class="mobile-dropdown-label">Mingel &amp; prova på</a><div class="mobile-submenu"><a href="styltmingel.html">Styltmingel</a><a href="eldmingel.html">Eldmingel</a><a href="prova-pa-flowarts.html">Prova på flowarts</a></div></div><a href="for-foretag.html">För företag</a><a href="skapande-skola.html" class="active current" aria-current="page">Skapande skola</a><a href="om-oss.html">Om oss</a><a href="bibliotek.html">Tidigare shower</a> <a class="nav-cta mobile-cta" href="boka.html">Boka show</a></nav></div></nav>
 <main style="flex: 1 1 0%">
-<section class="hero"><div class="wrap hero-grid"><div><span class="eyebrow">Skapande skola · Förskoleklass–åk 9</span> <h1>FLOWARTS I SKOLAN</h1> <p class="lead">En föreställning, en workshop där eleverna själva får prova – och redskap som skolan kan behålla. Lekfullt, fysiskt och kreativt, anpassat efter elevernas ålder.</p> <div class="hero-ctas"><a class="btn-primary" href="boka.html">Boka till er skola</a> <a class="btn-ghost" href="#priser">Se priser</a></div></div> <div class="hero-img"><img src="bilder/workshop-blured.webp" srcset="bilder/workshop-blured-1200.webp 1200w, bilder/workshop-blured.webp 1600w" sizes="(max-width: 760px) 100vw, 900px" alt="Elever provar rockring under en workshop"></div></div></section>
+<section class="hero"><div class="wrap hero-grid"><div><h1>Flowarts i skolan</h1> <div class="hero-ctas"><a class="btn-primary" href="boka.html">Boka till er skola</a> <a class="btn-ghost" href="#priser">Se priser</a></div></div> <div class="hero-img"><img src="bilder/workshop-blured.webp" srcset="bilder/workshop-blured-1200.webp 1200w, bilder/workshop-blured.webp 1600w" sizes="(max-width: 760px) 100vw, 900px" alt="Elever provar rockring under en workshop"></div></div></section>
+<section class="section page-intro"><div class="wrap"><p class="lead">En föreställning, en workshop där eleverna själva får prova – och redskap som skolan kan behålla. Lekfullt, fysiskt och kreativt, anpassat efter elevernas ålder.</p></div></section>
+
 
 <section class="section bg-barn"><div class="sparkfield" aria-hidden="true"><span class="spk s r2" style="left: 91.0%; top: 29.6%; animation-duration: 9.3s; animation-delay: -0.5s"></span><span class="spk l r1" style="left: 10.8%; top: 43.8%; animation-duration: 12.5s; animation-delay: -11.9s"></span><span class="spk s r4" style="left: 0.3%; top: 17.1%; animation-duration: 9.6s; animation-delay: -1.3s"></span><span class="spk l r4" style="left: 8.5%; top: 26.9%; animation-duration: 12.8s; animation-delay: -2.4s"></span><span class="spk l r2" style="left: 3.6%; top: 85.1%; animation-duration: 10.7s; animation-delay: -4.1s"></span><span class="spk l r1" style="left: 3.6%; top: 43.0%; animation-duration: 9.2s; animation-delay: -2.5s"></span><span class="spk  r4" style="left: 13.8%; top: 54.3%; animation-duration: 13.6s; animation-delay: -2.2s"></span><span class="spk  r3" style="left: 75.1%; top: 71.8%; animation-duration: 12.5s; animation-delay: -1.9s"></span><span class="spk s r1" style="left: 12.6%; top: 9.7%; animation-duration: 12.7s; animation-delay: -8.3s"></span><span class="spk s r3" style="left: 91.6%; top: 27.1%; animation-duration: 8.4s; animation-delay: -5.6s"></span><span class="spk s r4" style="left: 4.2%; top: 70.1%; animation-duration: 11.9s; animation-delay: -8.8s"></span><span class="spk  r3" style="left: 0.5%; top: 49.9%; animation-duration: 10.7s; animation-delay: -1.4s"></span><span class="spk s r1" style="left: 98.6%; top: 13.1%; animation-duration: 9.9s; animation-delay: -10.9s"></span><span class="spk s r3" style="left: 16.3%; top: 45.8%; animation-duration: 13.1s; animation-delay: -10.7s"></span><span class="spk s r2" style="left: 32.8%; top: 71.9%; animation-duration: 9.4s; animation-delay: -7.2s"></span><span class="spk l r1" style="left: 93.7%; top: 48.0%; animation-duration: 8.4s; animation-delay: -1.4s"></span><span class="spk s r1" style="left: 0.9%; top: 15.3%; animation-duration: 9.1s; animation-delay: -11.5s"></span><span class="spk l r1" style="left: 14.0%; top: 12.6%; animation-duration: 13.5s; animation-delay: -0.3s"></span><span class="spk  r2" style="left: 38.5%; top: 84.3%; animation-duration: 8.2s; animation-delay: -4.8s"></span><span class="spk s r4" style="left: 34.5%; top: 15.0%; animation-duration: 12.2s; animation-delay: -8.8s"></span><span class="spk s r1" style="left: 79.2%; top: 44.4%; animation-duration: 9.3s; animation-delay: -11.4s"></span><span class="spk s r2" style="left: 86.6%; top: 23.1%; animation-duration: 11.4s; animation-delay: -0.2s"></span><span class="spk s r3" style="left: 90.6%; top: 96.0%; animation-duration: 12.9s; animation-delay: -2.0s"></span><span class="spk s r1" style="left: 32.8%; top: 31.9%; animation-duration: 8.4s; animation-delay: -0.6s"></span><span class="spk  r1" style="left: 98.0%; top: 96.3%; animation-duration: 9.9s; animation-delay: -7.1s"></span><span class="spk  r2" style="left: 12.9%; top: 65.5%; animation-duration: 9.7s; animation-delay: -10.5s"></span><span class="spk s r1" style="left: 19.1%; top: 60.5%; animation-duration: 13.6s; animation-delay: -11.9s"></span><span class="spk s r1" style="left: 4.4%; top: 34.4%; animation-duration: 9.3s; animation-delay: -0.1s"></span><span class="spk  r4" style="left: 97.5%; top: 85.5%; animation-duration: 13.4s; animation-delay: -0.0s"></span><span class="spk s r2" style="left: 24.6%; top: 33.0%; animation-duration: 12.8s; animation-delay: -5.6s"></span><span class="spk l r4" style="left: 19.3%; top: 67.5%; animation-duration: 12.1s; animation-delay: -7.0s"></span><span class="spk s r4" style="left: 42.2%; top: 73.7%; animation-duration: 11.8s; animation-delay: -3.3s"></span><span class="spk s r4" style="left: 95.5%; top: 61.1%; animation-duration: 13.3s; animation-delay: -4.3s"></span><span class="spk s r3" style="left: 99.7%; top: 37.7%; animation-duration: 9.3s; animation-delay: -5.9s"></span><span class="spk s r3" style="left: 79.0%; top: 59.7%; animation-duration: 12.7s; animation-delay: -10.5s"></span><span class="spk l r4" style="left: 10.8%; top: 30.2%; animation-duration: 10.2s; animation-delay: -6.6s"></span><span class="spk  r2" style="left: 92.9%; top: 44.3%; animation-duration: 8.2s; animation-delay: -1.9s"></span><span class="spk  r1" style="left: 95.5%; top: 29.1%; animation-duration: 10.9s; animation-delay: -8.5s"></span><span class="spk  r1" style="left: 12.7%; top: 58.1%; animation-duration: 13.4s; animation-delay: -0.7s"></span><span class="spk s r1" style="left: 3.8%; top: 34.6%; animation-duration: 13.7s; animation-delay: -11.5s"></span><span class="spk s r3" style="left: 94.2%; top: 17.2%; animation-duration: 12.4s; animation-delay: -9.7s"></span><span class="spk s r2" style="left: 78.6%; top: 67.9%; animation-duration: 13.0s; animation-delay: -4.9s"></span><span class="spk s r4" style="left: 7.9%; top: 8.4%; animation-duration: 11.3s; animation-delay: -5.9s"></span><span class="spk s r2" style="left: 12.2%; top: 63.2%; animation-duration: 10.9s; animation-delay: -0.4s"></span><span class="spk s r2" style="left: 96.0%; top: 16.8%; animation-duration: 9.4s; animation-delay: -11.6s"></span><span class="spk  r2" style="left: 99.7%; top: 68.3%; animation-duration: 9.7s; animation-delay: -2.5s"></span><span class="spk s r3" style="left: 1.5%; top: 92.9%; animation-duration: 12.9s; animation-delay: -10.5s"></span><span class="spk  r4" style="left: 87.7%; top: 40.9%; animation-duration: 12.4s; animation-delay: -11.3s"></span><span class="spk l r4" style="left: 10.2%; top: 55.9%; animation-duration: 11.0s; animation-delay: -12.8s"></span><span class="spk s r1" style="left: 14.1%; top: 31.3%; animation-duration: 10.9s; animation-delay: -13.6s"></span><span class="spk s r3" style="left: 11.0%; top: 81.4%; animation-duration: 8.8s; animation-delay: -8.3s"></span><span class="spk  r4" style="left: 100.0%; top: 22.8%; animation-duration: 8.4s; animation-delay: -11.1s"></span><span class="tw" style="left: 94.2%; top: 87.2%; animation-duration: 10.6s; animation-delay: -6.4s"></span><span class="tw" style="left: 98.5%; top: 44.8%; animation-duration: 7.7s; animation-delay: -0.1s"></span><span class="tw star" style="left: 0.7%; top: 79.0%; animation-duration: 10.3s; animation-delay: -8.4s"></span><span class="tw star" style="left: 76.3%; top: 65.6%; animation-duration: 10.4s; animation-delay: -10.2s"></span><span class="tw" style="left: 92.5%; top: 77.3%; animation-duration: 6.9s; animation-delay: -6.1s"></span><span class="tw" style="left: 9.8%; top: 51.3%; animation-duration: 6.8s; animation-delay: -5.7s"></span><span class="tw star" style="left: 66.7%; top: 18.9%; animation-duration: 10.8s; animation-delay: -6.2s"></span><span class="tw" style="left: 3.7%; top: 18.5%; animation-duration: 7.4s; animation-delay: -4.7s"></span><span class="tw" style="left: 20.8%; top: 79.1%; animation-duration: 7.5s; animation-delay: -0.1s"></span><span class="tw" style="left: 84.9%; top: 74.7%; animation-duration: 8.5s; animation-delay: -6.0s"></span><span class="tw" style="left: 96.9%; top: 92.4%; animation-duration: 10.4s; animation-delay: -0.8s"></span><span class="tw" style="left: 16.2%; top: 18.4%; animation-duration: 8.0s; animation-delay: -4.5s"></span><span class="tw" style="left: 99.3%; top: 41.3%; animation-duration: 8.0s; animation-delay: -1.9s"></span><span class="tw" style="left: 93.7%; top: 79.0%; animation-duration: 8.1s; animation-delay: -0.9s"></span><span class="tw" style="left: 30.8%; top: 38.2%; animation-duration: 8.3s; animation-delay: -5.9s"></span><span class="tw" style="left: 79.7%; top: 10.3%; animation-duration: 6.3s; animation-delay: -4.5s"></span><span class="tw" style="left: 1.8%; top: 28.7%; animation-duration: 7.7s; animation-delay: -9.8s"></span><span class="tw" style="left: 88.0%; top: 24.4%; animation-duration: 8.1s; animation-delay: -8.3s"></span></div><div class="wrap"><div class="section-head"><span class="eyebrow">Upplägget</span> <h2>Tre delar – en helhet</h2> <p>Eleverna ser, provar och fortsätter själva.</p></div>
 <div class="steps">
@@ -1224,7 +1793,7 @@ html.menu-open .vf-nav{overflow-x:clip}
 </div></div></section>
 
 <section class="section"><div class="wrap"><div class="section-head"><span class="eyebrow">Tillval</span> <h2>Redskap som stannar kvar på skolan</h2></div>
-<div class="equip"><div class="equip-grid kit-grid"><div><div class="equip-num">10</div><div class="equip-label">Par poi (20 st)</div></div> <div><div class="equip-num">10</div><div class="equip-label">Stavar</div></div> <div><div class="equip-num">5</div><div class="equip-label">Set jongleringsbollar (15 st)</div></div></div> <p class="equip-note">Perfekt för raster, idrottslektioner eller som rörelsepaus mitt i ett långt lektionspass – så att flowarts lever vidare efter vårt besök.</p></div></div></section>
+<div class="equip"><div class="equip-grid kit-grid"><div><div class="equip-num">Poi</div></div> <div><div class="equip-num">Stavar</div></div> <div><div class="equip-num">Jongleringsbollar</div></div></div> <p class="equip-note">Hur många redskap skolan vill ha bestämmer ni – säg hur stora klasserna är, så sätter vi ihop ett paket på förfrågan. Perfekt för raster, idrottslektioner eller som rörelsepaus mitt i ett långt lektionspass – så att flowarts lever vidare efter vårt besök.</p></div></div></section>
 
 <section class="section bg-barn" id="priser"><div class="sparkfield" aria-hidden="true"><span class="spk l r1" style="left: 17.5%; top: 23.3%; animation-duration: 12.8s; animation-delay: -9.0s"></span><span class="spk  r2" style="left: 5.7%; top: 21.6%; animation-duration: 8.5s; animation-delay: -13.9s"></span><span class="spk s r3" style="left: 0.2%; top: 42.3%; animation-duration: 10.0s; animation-delay: -5.0s"></span><span class="spk s r2" style="left: 14.3%; top: 82.8%; animation-duration: 12.3s; animation-delay: -6.3s"></span><span class="spk s r1" style="left: 96.2%; top: 35.7%; animation-duration: 12.3s; animation-delay: -1.9s"></span><span class="spk s r2" style="left: 23.1%; top: 77.5%; animation-duration: 9.9s; animation-delay: -9.6s"></span><span class="spk l r4" style="left: 89.9%; top: 27.3%; animation-duration: 12.1s; animation-delay: -0.1s"></span><span class="spk s r1" style="left: 24.9%; top: 11.5%; animation-duration: 11.3s; animation-delay: -9.0s"></span><span class="spk s r3" style="left: 10.9%; top: 34.3%; animation-duration: 13.3s; animation-delay: -12.6s"></span><span class="spk s r2" style="left: 20.5%; top: 94.0%; animation-duration: 9.4s; animation-delay: -3.1s"></span><span class="spk s r3" style="left: 3.8%; top: 74.5%; animation-duration: 10.6s; animation-delay: -3.1s"></span><span class="spk l r4" style="left: 99.2%; top: 76.6%; animation-duration: 11.4s; animation-delay: -3.0s"></span><span class="spk l r4" style="left: 6.2%; top: 83.3%; animation-duration: 9.0s; animation-delay: -8.7s"></span><span class="spk l r4" style="left: 87.0%; top: 57.0%; animation-duration: 13.4s; animation-delay: -1.4s"></span><span class="spk  r2" style="left: 98.8%; top: 12.7%; animation-duration: 9.6s; animation-delay: -0.8s"></span><span class="spk s r2" style="left: 0.5%; top: 46.0%; animation-duration: 11.0s; animation-delay: -7.9s"></span><span class="spk l r1" style="left: 81.3%; top: 55.4%; animation-duration: 11.6s; animation-delay: -3.6s"></span><span class="spk s r4" style="left: 89.6%; top: 97.6%; animation-duration: 9.3s; animation-delay: -4.5s"></span><span class="spk  r3" style="left: 93.2%; top: 46.3%; animation-duration: 9.4s; animation-delay: -4.0s"></span><span class="spk s r3" style="left: 96.0%; top: 68.0%; animation-duration: 9.0s; animation-delay: -8.0s"></span><span class="spk  r3" style="left: 96.3%; top: 34.9%; animation-duration: 11.9s; animation-delay: -12.2s"></span><span class="spk s r2" style="left: 6.2%; top: 54.6%; animation-duration: 10.1s; animation-delay: -0.8s"></span><span class="spk  r1" style="left: 88.7%; top: 82.1%; animation-duration: 9.5s; animation-delay: -13.7s"></span><span class="spk s r3" style="left: 50.3%; top: 18.9%; animation-duration: 8.0s; animation-delay: -10.4s"></span><span class="spk s r3" style="left: 95.0%; top: 58.9%; animation-duration: 12.8s; animation-delay: -8.6s"></span><span class="spk s r3" style="left: 11.0%; top: 54.4%; animation-duration: 10.5s; animation-delay: -11.3s"></span><span class="spk l r4" style="left: 96.3%; top: 13.6%; animation-duration: 11.0s; animation-delay: -2.2s"></span><span class="spk s r1" style="left: 99.8%; top: 56.0%; animation-duration: 10.4s; animation-delay: -3.7s"></span><span class="spk l r3" style="left: 36.3%; top: 8.7%; animation-duration: 8.9s; animation-delay: -2.2s"></span><span class="spk  r4" style="left: 15.1%; top: 11.6%; animation-duration: 10.5s; animation-delay: -12.0s"></span><span class="spk  r2" style="left: 96.1%; top: 82.5%; animation-duration: 9.3s; animation-delay: -5.4s"></span><span class="spk s r3" style="left: 6.9%; top: 66.5%; animation-duration: 8.5s; animation-delay: -6.7s"></span><span class="spk s r1" style="left: 6.6%; top: 65.1%; animation-duration: 13.8s; animation-delay: -3.7s"></span><span class="spk s r1" style="left: 97.9%; top: 10.5%; animation-duration: 10.4s; animation-delay: -11.4s"></span><span class="spk l r3" style="left: 0.0%; top: 88.9%; animation-duration: 10.0s; animation-delay: -11.4s"></span><span class="spk s r4" style="left: 15.9%; top: 84.5%; animation-duration: 9.5s; animation-delay: -11.9s"></span><span class="spk l r2" style="left: 11.9%; top: 30.9%; animation-duration: 10.1s; animation-delay: -4.3s"></span><span class="spk s r1" style="left: 5.5%; top: 92.6%; animation-duration: 11.2s; animation-delay: -5.4s"></span><span class="spk s r1" style="left: 2.9%; top: 12.1%; animation-duration: 11.8s; animation-delay: -10.3s"></span><span class="spk l r4" style="left: 15.9%; top: 23.3%; animation-duration: 14.0s; animation-delay: -6.4s"></span><span class="spk  r4" style="left: 11.1%; top: 57.2%; animation-duration: 8.2s; animation-delay: -1.8s"></span><span class="spk l r4" style="left: 97.6%; top: 90.8%; animation-duration: 12.9s; animation-delay: -1.5s"></span><span class="spk  r2" style="left: 9.4%; top: 97.5%; animation-duration: 11.8s; animation-delay: -12.6s"></span><span class="spk s r2" style="left: 42.9%; top: 74.1%; animation-duration: 13.2s; animation-delay: -4.2s"></span><span class="spk s r3" style="left: 15.8%; top: 85.1%; animation-duration: 13.9s; animation-delay: -11.2s"></span><span class="spk s r1" style="left: 88.8%; top: 80.4%; animation-duration: 9.5s; animation-delay: -4.2s"></span><span class="spk s r2" style="left: 32.5%; top: 63.1%; animation-duration: 13.9s; animation-delay: -11.0s"></span><span class="spk  r2" style="left: 4.0%; top: 59.5%; animation-duration: 8.5s; animation-delay: -1.4s"></span><span class="spk s r4" style="left: 11.3%; top: 13.0%; animation-duration: 10.8s; animation-delay: -6.0s"></span><span class="spk s r4" style="left: 5.7%; top: 11.4%; animation-duration: 9.7s; animation-delay: -9.5s"></span><span class="spk l r3" style="left: 21.2%; top: 22.2%; animation-duration: 12.7s; animation-delay: -6.6s"></span><span class="spk s r3" style="left: 4.5%; top: 21.6%; animation-duration: 11.0s; animation-delay: -6.7s"></span><span class="tw star" style="left: 96.0%; top: 9.6%; animation-duration: 10.8s; animation-delay: -0.4s"></span><span class="tw star" style="left: 19.1%; top: 24.2%; animation-duration: 7.7s; animation-delay: -9.4s"></span><span class="tw star" style="left: 4.1%; top: 36.5%; animation-duration: 7.1s; animation-delay: -4.2s"></span><span class="tw" style="left: 64.9%; top: 47.6%; animation-duration: 8.5s; animation-delay: -7.0s"></span><span class="tw star" style="left: 4.1%; top: 48.1%; animation-duration: 10.2s; animation-delay: -1.7s"></span><span class="tw" style="left: 48.1%; top: 79.2%; animation-duration: 7.0s; animation-delay: -9.5s"></span><span class="tw" style="left: 87.6%; top: 20.9%; animation-duration: 9.5s; animation-delay: -0.2s"></span><span class="tw" style="left: 9.5%; top: 86.4%; animation-duration: 9.2s; animation-delay: -0.1s"></span><span class="tw star" style="left: 13.4%; top: 50.6%; animation-duration: 9.4s; animation-delay: -6.5s"></span><span class="tw star" style="left: 98.2%; top: 66.7%; animation-duration: 8.4s; animation-delay: -7.0s"></span><span class="tw" style="left: 0.6%; top: 27.3%; animation-duration: 8.6s; animation-delay: -0.9s"></span><span class="tw" style="left: 4.2%; top: 58.4%; animation-duration: 6.1s; animation-delay: -6.0s"></span><span class="tw" style="left: 95.0%; top: 50.4%; animation-duration: 7.3s; animation-delay: -1.1s"></span><span class="tw" style="left: 1.0%; top: 76.2%; animation-duration: 10.0s; animation-delay: -4.9s"></span><span class="tw" style="left: 75.9%; top: 43.5%; animation-duration: 9.5s; animation-delay: -4.9s"></span><span class="tw" style="left: 8.9%; top: 40.1%; animation-duration: 8.8s; animation-delay: -1.0s"></span><span class="tw" style="left: 5.2%; top: 93.9%; animation-duration: 7.4s; animation-delay: -5.8s"></span><span class="tw" style="left: 12.2%; top: 51.0%; animation-duration: 6.8s; animation-delay: -9.6s"></span></div><div class="wrap"><div class="section-head"><span class="eyebrow">Priser</span> <h2>Vad det kostar</h2> <p>Alla priser ex moms.</p></div>
 <div class="price-grid">
@@ -1245,7 +1814,7 @@ html.menu-open .vf-nav{overflow-x:clip}
 <section class="section"><div class="wrap"><div class="ctaband"><div><h2>Vill ni ha oss på er skola?</h2> <p>Berätta om skolan och vilka årskurser det gäller, så återkommer vi med ett förslag.</p></div> <a class="btn-dark" href="boka.html">Boka Skapande skola</a></div></div></section>
 
 </main>
-<footer class="vf-footer"><div class="wrap"><div class="foot-top"><div class="foot-brand"><a class="brand" href="index.html"><img class="brand-mark" src="bilder/symbol.png" alt=""><span class="brand-word">Vilda<span>Flammor</span></span></a> <p class="foot-tagline">Eldshow &amp; workshops i Kalmar, Göteborg och i södra Sverige.</p></div> <nav class="foot-links foot-cols" aria-label="Sidfotsnavigering"><div class="foot-col"><a class="foot-head" href="index.html">Eldshower</a><a href="signaturshowen.html">Signaturshowen</a><a href="signaturshowen.html#gnistan">Gnistan</a><a href="soloshowen.html">Soloshowen</a><a href="festens-klimax.html">Festens klimax</a><a href="att-overvinna-radsla.html">Att övervinna rädsla</a></div><div class="foot-col"><a class="foot-head" href="for-foretag.html#delar">Mingel &amp; prova på</a><a href="styltmingel.html">Styltmingel</a><a href="eldmingel.html">Eldmingel</a><a href="prova-pa-flowarts.html">Prova på flowarts</a></div><div class="foot-col"><span class="foot-head">Mer</span><a href="for-foretag.html">För företag</a><a href="skapande-skola.html">Skapande skola</a><a href="om-oss.html">Om oss</a><a href="bibliotek.html">Bibliotek</a></div><div class="foot-col"><span class="foot-head">Boka</span><a href="boka.html">Boka show</a><a href="info-innan-bokning.html">Info innan bokning</a><a href="integritetspolicy.html">Integritetspolicy</a></div></nav></div> <div class="foot-bottom"><div class="foot-contact"><a href="tel:+46738546407"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg> <span>073 854 64 07</span></a> <a href="https://www.instagram.com/vildaflammor"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg> <span>Instagram</span></a> <a href="mailto:vildaflammor@gmail.com"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg> <span>vildaflammor@gmail.com</span></a></div> <p class="foot-note">© 2026 Vilda Flammor AB · Org.nr 559588-9907 · Innehar F-skatt · <a href="integritetspolicy.html">Integritetspolicy</a></p></div></div></footer>
+<footer class="vf-footer"><div class="wrap"><div class="foot-top"><div class="foot-brand"><a class="brand" href="index.html"><img class="brand-mark" src="bilder/symbol.png" alt=""><span class="brand-word">Vilda<span>Flammor</span></span></a> <p class="foot-tagline">Eldshow &amp; workshops från Göteborg, i hela södra Sverige.</p></div> <nav class="foot-links foot-cols" aria-label="Sidfotsnavigering"><div class="foot-col"><a class="foot-head" href="index.html">Eldshower</a><a href="signaturshowen.html">Signaturshowen</a><a href="gnistan.html">Gnistan</a><a href="soloshowen.html">Soloshowen</a><a href="grand-final.html">Grand final</a><a href="att-overvinna-radsla.html">Att övervinna rädsla</a></div><div class="foot-col"><a class="foot-head" href="styltmingel.html">Mingel &amp; prova på</a><a href="styltmingel.html">Styltmingel</a><a href="eldmingel.html">Eldmingel</a><a href="prova-pa-flowarts.html">Prova på flowarts</a></div><div class="foot-col"><span class="foot-head">Mer</span><a href="for-foretag.html">För företag</a><a href="skapande-skola.html">Skapande skola</a><a href="om-oss.html">Om oss</a><a href="bibliotek.html">Tidigare shower</a></div><div class="foot-col"><span class="foot-head">Boka</span><a href="boka.html">Boka show</a><a href="info-innan-bokning.html">Info innan bokning</a><a href="integritetspolicy.html">Integritetspolicy</a></div></nav></div> <div class="foot-bottom"><div class="foot-contact"><a href="tel:+46738546407"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg> <span>073 854 64 07</span></a> <a href="https://www.instagram.com/vildaflammor"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg> <span>Instagram</span></a> <a href="mailto:vildaflammor@gmail.com"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg> <span>vildaflammor@gmail.com</span></a></div> <p class="foot-note">© 2026 Vilda Flammor AB · Org.nr 559588-9907 · Innehar F-skatt · <a href="integritetspolicy.html">Integritetspolicy</a></p></div></div></footer>
 </div>
 
 <script src="installningar.js"></script>
@@ -1257,6 +1826,8 @@ window.vfMenuLock=function(o,cb,now){var d=document.documentElement,bg=[].slice.
   if(h&&m)h.addEventListener('click',function(){if(m.classList.contains('open')){vfMenuLock(false,function(){m.classList.remove('open')})}else{m.classList.add('open');vfMenuLock(true)}});
   var bd=document.querySelector('.mobile-backdrop');if(bd&&m)bd.addEventListener('click',function(){vfMenuLock(false,function(){m.classList.remove('open')})});
   if(m)m.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a')){vfMenuLock(false,function(){m.classList.remove('open')},true)}});
+  function vfDdClose(e){var a=e.target.closest&&e.target.closest('.dropdown a');if(!a)return;var li=a.closest('.has-dropdown');if(!li)return;li.classList.add('dd-off');try{a.blur()}catch(_){}var off=function(){li.classList.remove('dd-off');li.removeEventListener('mouseleave',off)};li.addEventListener('mouseleave',off);setTimeout(function(){if(!li.matches(':hover'))off()},600)};document.addEventListener('click',vfDdClose,true);
+  window.addEventListener('pageshow',function(){var d=document.documentElement;d.classList.remove('menu-open','menu-closing','menu-enter');if(m)m.classList.remove('open');[].forEach.call(document.querySelectorAll('.vf-frozen'),function(e){e.classList.remove('vf-frozen');e.style.top=''});[].forEach.call(document.querySelectorAll('.has-dropdown.dd-off'),function(li){li.classList.remove('dd-off')})});
   var figs=[].slice.call(document.querySelectorAll('[data-lb]'));
   [].forEach.call(document.querySelectorAll('.masonry img,.gallery-masonry img'),function(i){if(i.complete&&i.naturalWidth)return;i.classList.add('lz');function on(){i.classList.remove('lz')}i.addEventListener('load',on);i.addEventListener('error',on)});
   var lb=document.getElementById('lb'),img=document.getElementById('lb-img');
@@ -1329,5 +1900,9 @@ window.vfMenuLock=function(o,cb,now){var d=document.documentElement,bg=[].slice.
   }
 })();
 </script>
+<script>(function(){var L=document.getElementById('vf-loader');if(!L)return;function hide(){L.classList.add('done')}function show(){L.classList.remove('done')}
+window.addEventListener('load',hide);document.addEventListener('DOMContentLoaded',function(){setTimeout(hide,1200)});setTimeout(hide,6000);
+window.addEventListener('pageshow',function(e){if(e.persisted)hide()});
+document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||a.hasAttribute('download'))return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(mailto:|tel:|javascript:)/i.test(h))return;var u;try{u=new URL(a.href,location.href)}catch(x){return}if(u.origin!==location.origin)return;if(u.pathname===location.pathname&&u.search===location.search&&u.hash)return;show();setTimeout(hide,8000)});})();</script>
 </body>
 </html>

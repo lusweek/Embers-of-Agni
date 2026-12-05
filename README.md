@@ -1,10 +1,14 @@
-# Vilda Flammor – ny hemsida (designunderlag)
+# Vilda Flammor – ny hemsida (underlag för bygget)
 
-Det här är den färdiga designen för vildaflammor.se, exporterad från Claude Design som vanliga HTML-filer.
+Det här är den färdiga designen för **vildaflammor.se**, exporterad som vanliga statiska HTML-filer.
 Varje sida fungerar fristående: öppna `index.html` i en webbläsare och klicka runt.
 
-Målet är att bygga om detta till en riktig sajt (t.ex. Astro, Next.js eller SvelteKit) med **exakt samma utseende,
-texter, bilder och animationer**. Behandla HTML-filerna som facit.
+**Två sätt att gå vidare:**
+
+1. **Lägga ut som den är.** Mappen är en fungerande statisk sajt. Ladda upp hela mappen till t.ex. Cloudflare Pages (där vildaflammor.se ligger i dag). `_redirects` och `404.html` fungerar direkt där.
+2. **Bygga om i kod.** Bygg om till t.ex. Astro med **exakt samma utseende, texter, bilder och beteenden**. Behandla HTML-filerna som facit.
+
+Uppdaterad 2026-12-05.
 
 ---
 
@@ -12,139 +16,127 @@ texter, bilder och animationer**. Behandla HTML-filerna som facit.
 
 ```
 vildaflammor/
-├── index.html …                14 sidor (se tabellen nedan)
-├── bilder/                     alla foton, logotyp, och bakgrunder (eld + silver + gnisttextur)
-├── stil/site.css               den gemensamma stilmallen (identisk med <style> i varje sida)
-└── verktyg/
-    ├── firegen.py              genererar eldbakgrunderna
-    ├── silvergen.py            genererar silverbakgrunderna (gerb/silverfontän)
-    └── gnistor.py              genererar de animerade gnistorna i bakgrunderna
+├── index.html … 404.html    17 sidor (se tabellen nedan)
+├── installningar.js         ENDA filen som behöver ändras för att koppla formulär och Instagram
+├── bilder/                  foton (webp, två storlekar), video, logga, favicons
+│   └── dela/                delningsbilder (jpg) för sociala medier
+├── stil/
+│   ├── site.css             gemensam stilmall (identisk med <style> i varje sida)
+│   ├── fonter.css           @font-face för typsnitten
+│   └── fonter/              typsnitten som filer (inget hämtas från Google)
+├── _redirects               vidarekopplingar (Cloudflare Pages-format)
+├── sitemap.xml, robots.txt
+└── README.md                den här filen
 ```
 
 ## Sidor
 
-| Fil | Föreslagen URL | Tema | Innehåll |
+| Fil | URL | Tema | Innehåll |
 |---|---|---|---|
-| index.html | / | Eld | Startsida: hero, alla shower, Mingel & prova på, företagsband (silver), Skapande skola, bildremsa, recensioner, "Det här ingår", artister, Vanliga frågor |
-| signaturshowen.html | /eldshow/signaturshowen | Eld | Huvudakt med pyroteknik + kompakt version "Gnistan" |
-| festens-klimax.html | /eldshow/festens-klimax | **Silver** | Kort och intensiv företagsshow |
-| soloshowen.html | /eldshow/soloshowen | Eld | En artist, mest prisvärd |
-| att-overvinna-radsla.html | /eldshow/att-overvinna-radsla | Eld | 25 min föreställning med 4 artister (Lisen och Jonas från Kompani Error) |
-| styltmingel.html | /styltmingel | Eld | Styltor, jonglering, rockring – gästerna får prova |
-| eldmingel.html | /eldmingel | Eld | Eld när gästerna anländer |
-| prova-pa-flowarts.html | /prova-pa-flowarts | Eld | Aktivitet för vuxna/företag |
-| for-foretag.html | /for-foretag | **Silver** | "Företagsdagen" – hur alla delar hänger ihop |
-| skapande-skola.html | /workshops | **Ljust** | Skapande skola, priser för skolor |
-| om-oss.html | /om-oss | Eld | Om företaget och artisterna |
-| bibliotek.html | /bibliotek | Eld | Bildgalleri med lightbox |
-| info-innan-bokning.html | /info-innan-bokning | Eld | Praktisk info |
-| boka.html | /boka | Eld | Bokningsformulär |
+| index.html | / | Mörkt | Startsida: hero-video, alla shower ("Passar för"), mingel & prova på, företag, Skapande skola, bildremsa, Vanliga frågor |
+| signaturshowen.html | /signaturshowen | Mörkt | Huvudakten, med eller utan pyroteknik. Yta ca 10 × 10 m |
+| gnistan.html | /gnistan | Mörkt | Kortare show, 8 min, 2 artister |
+| soloshowen.html | /soloshowen | Mörkt | En artist |
+| grand-final.html | /grand-final | **Silver** | Kort och intensiv show med pyroteknik |
+| att-overvinna-radsla.html | /att-overvinna-radsla | Mörkt | 25 min föreställning, 4 artister, i samarbete med Kompani Error. Yta 10 × 10 m (fast) |
+| styltmingel.html | /styltmingel | Mörkt | Styltor, jonglering, rockring |
+| eldmingel.html | /eldmingel | Mörkt | Eld när gästerna anländer |
+| prova-pa-flowarts.html | /prova-pa-flowarts | Mörkt | Aktivitet där gästerna får prova |
+| for-foretag.html | /for-foretag | **Silver** | "Företagsdagen" – valbara inslag under en dag |
+| skapande-skola.html | /skapande-skola | **Ljust** | Skapande skola, med priser |
+| om-oss.html | /om-oss | Mörkt | "Om Vilda Flammor", artisterna |
+| bibliotek.html | /bibliotek | Mörkt | "Tidigare shower": bildkarusell, galleri med lightbox, Instagram |
+| info-innan-bokning.html | /info-innan-bokning | Mörkt | Praktisk info, ytor per show |
+| boka.html | /boka | Mörkt | Bokningsformulär (Web3Forms) |
+| integritetspolicy.html | /integritetspolicy | Mörkt | GDPR |
+| 404.html | – | Mörkt | Sidan finns inte |
 
-**Meny:** Eldshow ▾ (4 shower) · Mingel & prova på ▾ (Styltmingel, Eldmingel, Prova på flowarts) · För företag · Skapande skola · Om oss · Bibliotek · knappen "Boka show".
-`/eldshow` ska peka på startsidans showsektion (`/#shower`) – det finns ingen separat eldshowsida.
-**Mobilmeny:** panel som glider in från höger, full höjd under menyraden, 40 % av bredden (min 320 px) och 95 % på telefon (≤ 640 px).
+Länkarna mellan sidorna i exporten pekar på `.html`-filer. I en riktig sajt ska adresserna vara utan `.html` enligt URL-kolumnen.
+
+**Meny:** Eldshower ▾ (Signaturshowen, Gnistan, Soloshowen, Grand final, Att övervinna rädsla) · Mingel & prova på ▾ (Styltmingel, Eldmingel, Prova på flowarts – rubriken länkar till /styltmingel) · För företag · Skapande skola · Om oss · Tidigare shower · knappen "Boka show".
+
+- Dropdown stängs efter klick på en länk.
+- Under 1024 px: hamburgare. Panelen glider in från höger, full höjd under menyraden. Den är kompakt så att "Boka show" längst ner syns utan att scrolla på en vanlig telefon. Menyn stängs efter klick, och `pageshow` återställer läget när man går bakåt.
+- I mobilmenyn markeras aktuell sida, men inte dropdown-rubrikerna.
 
 ## Designsystem
 
-- **Typsnitt:** Bebas Neue (rubriker) och Work Sans (brödtext), från Google Fonts.
-- **Färger (eld):** bakgrund `#0d0806`, text `#f5eee3`, brödtext `#d6cbbd`, guld `#ffc94a` / `#d9a441`, knappgradient orange→guld.
-- **Ljusa sektioner** (`.light-sec`): kräm `#f4ece0` med mörkbrun text.
-- **Silvertema** (`.vf-root.silver` och `.corp-band.silver`): bakgrund `#0b0f15`, brödtext `#d3dae3`, silvervita gnistor och silverlinjer. Knapparna är fortfarande guld/orange (varumärket).
-- **Ljust tema** (`.vf-root.theme-light`, bara Skapande skola): krämvit med petrol `#1d3433` och orange/teal.
-- Små hörnradier (3–4 px) överallt. Sektioner skiljs åt med en tunn guldlinje (silver i silvertemat), aldrig snedklippta kanter.
+- **Typsnitt:** *Source Serif 4* (rubriker h1–h3), *Work Sans* (brödtext), *Bebas Neue* (små etiketter). Alla ligger som filer i `stil/fonter/` (SIL Open Font License).
+- **Färger:** bakgrund `#0e0c0b` / `#161311` (enfärgat, inga bakgrundsbilder), text `#f5eee3`, guld `#ffc94a`, knappar med gradient orange→guld.
+- **Silvertema** (`.silver`, Grand final och För företag): kall, mörkblå bakgrund och silverdetaljer. Knapparna är fortfarande guld/orange.
+- **Ljust tema** (`.theme-light`, bara Skapande skola): krämvitt med petrol `#1d3433`.
+- `<head>` har `color-scheme: dark`, `theme-color #0e0c0b` och en inline mörk bakgrund, så att det inte blixtrar vitt mellan sidorna.
+- Små hörnradier. Avgränsare: tunn guldlinje (`.hero-divider`).
 
-## Bakgrunder
+## Hero (alla sidor)
 
-Bakgrunderna sätts med klasser på sektionerna. Alla bilder finns i `bilder/`.
+- Menyn + heron = **95 % av skärmhöjden** (`svh`) på både dator och mobil. Se blocket "Meny + hero = 95 %" i site.css (`--navh: 77px`, 81 px under 1024 px).
+- Ingen brödtext i heron. Ingressen ligger i `<section class="page-intro">` direkt under, vänsterställd, max 760 px.
+- **Samma avstånd** mellan hero → ingress → guldlinje → nästa sektion (`--gap-intro`, 40–72 px).
+- **Brödsmulan** (`.breadcrumb.bc-over`) är en liten mörk etikett högst upp till vänster i heron på alla sidor som har en.
+- **hero-split** (bild bredvid text): på dator ligger bilden till höger och texten är centrerad vertikalt. Upp till 880 px blir bilden bakgrund bakom texten, med texten vänsterställd längst ner.
+- **hero-wide** (För företag, Grand final): på mobil fyller bilden höjden ovanför texten, utan tomrum.
+- Startsidan har en bakgrundsvideo (`bilder/hero-video.mp4`, 25 s) med en poster-bild.
+- Det äldre CSS:et för bakgrundsbilder (`.bg-eld`, `.bg-rok` m.fl.) är överkört av de enfärgade bakgrunderna och kan städas bort vid ombyggnaden. De animerade gnistorna (`.sparkfield`) används fortfarande.
 
-| Klass | Bild (eldtema) | Bild (silvertema) |
+## Beteenden att återskapa
+
+All JS ligger inline längst ner i varje sida.
+
+- **Laddningsindikator:** en liten guldring på mörk bakgrund medan sidan laddar och vid klick på interna länkar (`#vf-loader`). Den döljs vid `load`, men senast 1,2 s efter `DOMContentLoaded`.
+- Meny, dropdowns och mobilmeny (se ovan).
+- Bildremsa på startsidan: scrollar oändligt (120 s per varv, pausar inte vid hover) och öppnar en lightbox.
+- Tidigare shower: hero-karusell (`.bib-hero`), galleri med lightbox och fotokredit.
+- Vanliga frågor: `<details name="faq">`, bara en öppen åt gången.
+- **Boka:** intressen i grupper (`details.pick-group`). Valda visas som borttagbara chips. "?" på varje val öppnar en modal med bild, kredit och text. Formuläret skickas via Web3Forms (se Koppla).
+- Knappar som kopierar e-post och telefon.
+
+## Fotokrediteringar (måste följa med)
+
+Alla fotografer krediteras på bilden (`.photo-credit`) och i lightboxen. På mobil är krediteringen liten och tar max 45 % av bildens bredd.
+
+| Fotograf | Bilder | Länk |
 |---|---|---|
-| `.bg-eld` (höga ytor, t.ex. showlistan och `.lower-fire`) | rok-och-glod-liggande-utan-mitt-2160x4200.webp | silver-tall.webp |
-| `.bg-rok2`, `.bg-barn` | rok-och-glod-liggande-utan-mitt-2400x1500.webp | silver-wide.webp |
-| `.bg-rok`, `.bg-eld2` | barnstensglod-staende-utan-mitt-2400x1500.webp | silver-wide.webp |
-| `.lead-block`, `.gnistan-sec` (mörkare variant) | samma men med mörkare överlägg | silver-wide2.webp |
-| Bildremsan på startsidan | remsa-eld-2880x1000.webp (lågor längs nederkanten) | – |
+| Helena Erngård | `omoss-hero`, `n-klimax`, `n-gnistan`, `n-solo`, `h-*` | linkedin.com/in/helenaerngard |
+| Henrik Andersson | `b-alta13`, `n-radsla`, `styltmingel` – **hans bilder får inte redigeras alls** | instagram.com/henrikandersson |
+| Madelene Westberg | `b-westberg`, `n-signatur3` | instagram.com/madelenewestberg |
+| Henrik Jensen | `n-lisen` | (ingen länk än) |
 
-- "Det här ingår" och "Vanliga frågor" på startsidan använder samma lugna bild som showsektionen (2160x4200), förstorad 142 % så att de stora lågorna i kanterna klipps bort.
-- `.lower-fire` omsluter de nedre sektionerna på en sida så att bakgrunden blir **en** sammanhängande bild utan skarvar.
-- Eldshowsidorna (`.show-page`) har ett extra mörkt lager över bakgrunden och textskugga för läsbarhet – men **ingen** textskugga i den orange bokningsrutan (`.ctaband`).
+Samma foto ska inte användas på två ställen.
 
-## Animerade gnistor
+## Regler för innehållet
 
-Varje bakgrundssektion innehåller ett `<div class="sparkfield">` med små `<span>`:
-- `.spk` (r1–r4) stiger och tonar ut, 8–14 s per varv.
-- `.tw` blinkar på plats, 6–11 s. `.tw.star` har ett litet korsformat sken.
+- Bas i **Göteborg**. Uppdrag i södra Sverige, hela Skåne, upp till Stockholm. Påstå inte tidigare shower på platser där de inte har uppträtt.
+- Inga priser på sajten, utom Skapande skola (ex moms).
+- Lova inga svarstider ("vi hör av oss inom kort" är ok).
+- Företag: valbara inslag, inte "vi tar hand om hela dagen".
+- Showerna är färdiga verk. Specialbyggda shower nämns bara som "på förfrågan".
 
-Positionerna är slumpade i förväg och ligger direkt i HTML:en. `verktyg/gnistor.py` visar logiken och de antal som används. Gör gärna en komponent av det. Respektera `prefers-reduced-motion` (finns redan i CSS:en).
+## Koppla formulär och Instagram
 
-## Interaktivitet att återskapa
+Allt ställs in i **installningar.js**:
 
-- Mobilmeny (hamburgare) och dropdowns i menyn.
-- Bildremsa på startsidan som scrollar oändligt och öppnar en lightbox.
-- Lightbox i Bibliotek (pilar, stäng, fotokredit under bilden).
-- Vanliga frågor: `<details name="faq">` – bara en öppen åt gången, mjuk öppningsanimation.
-- Bokningsformuläret på /boka: **skickar inget i dag**, utan visar bara en tackruta. Det behöver kopplas till e-post eller en formulärtjänst.
-- Knapp för att kopiera e-post/telefon.
+- **`formularNyckel`** (tom i dag – formuläret skickar inget förrän den är ifylld): registrera bokningsadressen på web3forms.com och klistra in nyckeln. Varje förfrågan kommer då som ett mejl. Svarar ni på mejlet går svaret direkt till kunden.
+- **`bilagor`**: `false` på gratisplanen. Bilagor kräver Web3Forms Pro, och då max en fil på 5 MB.
+- **`instagramFlode`**: JSON-flöde från behold.so (inloggad som @vildaflammor). Tomt = platshållarbilderna visas.
 
-## Regler för innehållet (viktigt)
+## SEO, GDPR och vidarekopplingar
 
-- **Företagsdagen:** eldmingel ligger *alltid först* (när gästerna anländer) om det är med. Styltmingel och prova på kan ligga i valfri ordning. **Eldshowen är alltid sist**, det sista som händer innan gästerna går hem.
-- Priser för Skapande skola anges **ex moms**. Mingel och prova på har inga publicerade priser (offert).
-- Signaturshowens pris med pyroteknik visas inte på sajten.
-- Vi tar uppdrag i **södra Sverige**. Påstå inte att vi har uppträtt på platser där vi inte har varit.
-- **Fotokredit:** bilder av fotografen Helena Erngård ska alltid visas med texten "Foto: Helena Erngård" (klassen `.photo-credit` ovanpå bilden, och under bilden i lightboxen). Det gäller filerna `n-klimax`, `n-gnistan`, `n-solo` och alla `h-*`. Hon vill bli taggad när bilderna används.
+- Varje sida har titel, beskrivning, delningsbild (`bilder/dela/`) och kanonisk adress. Startsidan har strukturerad företagsdata (Vilda Flammor AB, org.nr 559588-9907, telefon, Instagram).
+- `sitemap.xml` och `robots.txt` i roten. Skicka in `https://vildaflammor.se/sitemap.xml` i Google Search Console.
+- `_redirects` skickar gamla adresser vidare (`/workshops` → `/skapande-skola`, `/eldshow` → `/#shower`, `/festens-klimax` → `/grand-final`, `/eldshow/X` → `/X`).
+- Typsnitten ligger lokalt, så inga besökar-IP skickas till Google.
+- Bilderna finns i två storlekar: full och `-1200` (via `srcset`).
 
-## Bilder
+## Kvar att göra
 
-- `n-*` = huvudbilder för shower, mingel, Om oss och porträtt (`n-lukas`, `n-elin`).
-- `b-*` = biblioteksbilder. `h-*` = Helena Erngårds bilder (kräver fotokredit).
-- `styltmingel.webp` är beskuren så att bara Lukas och Elin syns.
-- Skapande skola har ännu inga nya bilder – `workshop-blured.webp` är kvar tills vidare.
-
-## Kvar att fixa
-
-- Jens kort är tillfälligt borttaget (startsidan och Om oss). Texten finns sparad hos designern.
-- Texter med hakparenteser, t.ex. "[favoritredskap]" på artistkorten och texterna om Lisen, Jonas och Kompani Error.
-- Porträtt för Lisen och Jonas.
-- Nya bilder för Skapande skola.
-
-## Skapa nya bakgrunder
-
-Kräver Python 3 med `numpy`, `scipy` och `pillow`. Bilderna sparas i `bilder/genererade/`.
-
-```bash
-cd verktyg
-# eld (samma som på sajten)
-python3 firegen.py rok-och-glod-liggande-utan-mitt:2160x4200 rok-och-glod-liggande-utan-mitt:2400x1500 barnstensglod-staende-utan-mitt:2400x1500
-# silver (namn:BREDDxHÖJD:seed)
-python3 silvergen.py silver-tall:2160x4200:3 silver-wide:2400x1500:7 silver-wide2:2400x1500:11
-```
-
-Byt seed-numret för att få en ny variant i samma stil.
+- Lägg in Web3Forms-nyckeln och skicka ett testformulär.
+- Fotografkredit saknas för Boka-heron (`b-lm105`, möjligen LifebyM) och Jonas porträtt (`n-jonas`).
+- Jens ska in i teamet (ett kort per artist).
+- Karta eller lista över kommuner i upptagningsområdet.
 
 ---
 
 ### Förslag på första instruktion till Claude Code
 
-> Läs README.md. Bygg om sajten i mappen som en Astro-sajt (eller annat ramverk du föreslår) med exakt samma utseende som HTML-filerna. Bryt ut den gemensamma menyn, sidfoten, gnistfälten och bakgrundssektionerna till komponenter, använd stil/site.css som grund och flytta bilderna till public/. Jämför sida för sida mot originalen när du är klar.
-
-
-## Koppla formulär och Instagram
-
-Allt ställs in i **installningar.js**. Inget annat behöver ändras.
-
-**Bokningsformuläret.** Registrera bokningsadressen på web3forms.com (gratis). Klistra in nyckeln du får som `formularNyckel`. Varje förfrågan kommer då som ett mejl. Om ni svarar på mejlet går svaret direkt till kunden. Gratisplanen tar inte emot bilagor, så bildfältet är dolt tills `bilagor` sätts till `true` med en betald plan. Skicka gärna ett testformulär efter att sajten är uppe.
-
-**Instagram.** Skapa ett JSON-flöde på behold.so, inloggad som @vildaflammor. Gratisplanen räcker. Klistra in flödets adress som `instagramFlode`. De sex senaste inläggen ersätter då platshållarbilderna, med er egen design. Om flödet inte svarar ligger platshållarna kvar.
-
-Sidorna är vanliga statiska filer. De kan ligga på samma ställe som vildaflammor.se i dag (bakom Cloudflare), till exempel Cloudflare Pages. Ladda upp hela mappen.
-
-## SEO, GDPR och vidarekopplingar
-
-- **Varje sida** har titel, beskrivning, delningsbild (`bilder/dela/`) och kanonisk adress. Startsidan har även företagsdata för Google (organisationsnummer, telefon, Instagram).
-- **sitemap.xml** och **robots.txt** ligger i roten. Lägg in sajten i Google Search Console och skicka in `https://vildaflammor.se/sitemap.xml` när den är uppe.
-- **_redirects** (Cloudflare Pages) skickar gamla adresser vidare, t.ex. `/workshops` → `/skapande-skola`. Lägg till fler rader om ni hittar gamla länkar.
-- **404.html** visas automatiskt för adresser som inte finns.
-- **Typsnitten** ligger i `stil/fonter/` i stället för att hämtas från Google, så inga besökar-IP skickas dit.
-- **integritetspolicy.html** beskriver hur formuläruppgifter hanteras. Uppdatera den om ni byter formulär- eller e-posttjänst.
-- **Bilder** finns i två storlekar: full (max 1800 px) och `-1200` för mobiler. Webbläsaren väljer själv.
+> Läs README.md. Bygg om sajten i den här mappen som en Astro-sajt med exakt samma utseende och beteenden som HTML-filerna. Bryt ut meny, sidfot, hero-varianter, artistkort, showkort och laddningsindikatorn till komponenter. Använd stil/site.css som grund och städa bort överkörda regler. Lägg bilderna och typsnitten i public/. Adresserna ska vara utan .html enligt tabellen. Behåll alla fotokrediteringar. Jämför sida för sida mot originalfilerna i både dator- och mobilbredd när du är klar. Sajten ska kunna läggas ut på Cloudflare Pages.
