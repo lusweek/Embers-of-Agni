@@ -242,7 +242,7 @@ summary{display:list-item}
 .lightbox-arrow svg{width:20px;height:20px}
 .lightbox-zone:hover .lightbox-arrow{opacity:1;background:rgba(255,201,74,.28)}
 /* boka */
-.call-card{border-radius:var(--radius);background:linear-gradient(90deg,rgba(200,29,37,.14),rgba(255,122,0,.14));border:1px solid rgba(255,201,74,.25);flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px;margin-bottom:36px;padding:36px 40px;display:flex}
+.call-card{border-radius:var(--radius);background:linear-gradient(90deg,rgba(255,150,40,.09),rgba(255,201,74,.06));border:1px solid rgba(255,201,74,.22);flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px;margin-bottom:36px;padding:36px 40px;display:flex}
 .vf-root .call-card h2{margin-bottom:8px;font-size:30px}
 .vf-root .call-card p{color:var(--ink-dim);max-width:420px;font-size:15px}
 .call-card-contact{flex-direction:column;align-items:flex-start;gap:20px;display:flex}
@@ -1609,6 +1609,7 @@ html.menu-open .vf-nav{overflow-x:clip}
 .check-wrap>.check{padding-right:52px!important;height:100%}
 .pick-info{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,201,74,.5);background:transparent;color:var(--gold,#ffc94a);font:600 14px/1 "Work Sans",sans-serif;cursor:pointer;display:grid;place-items:center;padding:0;transition:background .2s}
 .pick-info:hover,.pick-info:focus-visible{background:rgba(255,201,74,.15);outline:none}
+.pick-info::after{content:"";position:absolute;inset:-9px}
 .pick-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px}
 .pick-modal[hidden]{display:none}
 .pick-modal-bg{position:absolute;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(3px)}
@@ -1727,8 +1728,6 @@ html.menu-open .vf-nav{overflow-x:clip}
 @media (max-width:880px){.vf-root .hero-split>.breadcrumb.bc-over,.vf-root .hero-inline>.breadcrumb.bc-over,.vf-root .hero-wide>.breadcrumb.bc-over{top:20px!important;left:20px!important}}
 @media (min-width:881px){.vf-root .hero-split>.breadcrumb.bc-over{top:24px!important;left:max(16px,calc((100% - 1140px)/2 + 32px))!important}}
 
-/* Eldbakgrund bakom hero på eldshow-sidorna (bara dator: på mobil fyller hero-bilden redan bredden) */
-@media (min-width:1024px){
-.hero-eld-ram{display:flow-root;padding-bottom:28px;background:linear-gradient(rgba(13,8,6,.55),rgba(13,8,6,.55)),url("../bilder/barnstensglod-staende-utan-mitt-2400x1500.webp") center/cover}
-.hero-split.hero-eld{padding-bottom:44px;background:linear-gradient(90deg,rgba(13,8,6,.35) 0%,transparent 50%),linear-gradient(rgba(13,8,6,.55),rgba(13,8,6,.55)),url("../bilder/barnstensglod-staende-utan-mitt-2400x1500.webp") center/cover}
-}
+/* Trailer på Tidigare shower */
+.trailer-frame{max-width:960px;margin:0 auto;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:#000;border:1px solid rgba(255,201,74,.2);box-shadow:0 18px 50px -18px rgba(0,0,0,.8)}
+.trailer-frame video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
