@@ -7,7 +7,7 @@ import { cpSync, rmSync, readdirSync } from "node:fs";
 const utelamna = new Set([
   "node_modules", "scripts", "build", ".svelte-kit", ".git", ".claude", ".gitignore",
   "package.json", "package-lock.json", "bygg.mjs", "dev-server.mjs",
-  "README.md", "LASMIG-BYGGE.md"
+  "README.md", "LASMIG-BYGGE.md", "ATT-GORA.md"
 ]);
 
 for (const ut of ["build", ".svelte-kit/cloudflare"]) {
